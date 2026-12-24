@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>帰りの最後のバス 高知県版</title>
+<meta name="description" content="路線バスで出かける前に、帰りの最後のバスの時刻と、行き先にいられる時間が分かります。高知県内のバス・路面電車・渡船の公開データを使っています。">
+<meta name="theme-color" content="#0f5f5c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>帰りの最後のバス<small>高知県版</small></h1>
+  <nav aria-label="画面の切り替え">
+    <button type="button" data-view="trip" aria-current="page">行き先を決めて調べる</button>
+    <button type="button" data-view="map">行ける所を探す</button>
+  </nav>
+</header>
+
+<main>
+  <form id="form" autocomplete="off">
+    <div class="field">
+      <label for="from">乗る停留所</label>
+      <div class="box"><input id="from" type="text" role="combobox" aria-expanded="false" aria-controls="from-list" aria-autocomplete="list" placeholder="例：中村駅">
+        <button type="button" id="here" class="mini">近くから選ぶ</button></div>
+      <ul id="from-list" class="list" role="listbox" hidden></ul>
+    </div>
+    <div class="field" id="to-field">
+      <label for="to">行き先の停留所</label>
+      <div class="box"><input id="to" type="text" role="combobox" aria-expanded="false" aria-controls="to-list" aria-autocomplete="list" placeholder="例：足摺岬"></div>
+      <ul id="to-list" class="list" role="listbox" hidden></ul>
+    </div>
+    <div class="field days">
+      <span id="day-label" class="label">出かける日</span>
+      <div class="seg" role="group" aria-labelledby="day-label">
+        <button type="button" id="today" aria-pressed="true">今日</button>
+        <button type="button" id="tomorrow" aria-pressed="false">明日</button>
+        <input type="date" id="date" aria-label="日付を選ぶ">
+      </div>
+    </div>
+    <p id="msg" class="msg" role="status"></p>
+  </form>
+
+  <section id="trip" aria-label="調べた結果"></section>
+  <section id="map-view" hidden>
+    <div id="map-tools">
+      <span class="label" id="stay-label">現地にいたい時間</span>
+      <div class="seg wrap" id="stays" role="group" aria-labelledby="stay-label"></div>
+      <span class="label" id="kind-label">停留所の名前でしぼる</span>
+      <div class="seg wrap" id="kinds" role="group" aria-labelledby="kind-label"></div>
+    </div>
+    <p id="map-msg" class="msg" role="status"></p>
+    <div id="map"></div>
+    <p id="legend"></p>
+    <p id="map-hint"></p>
+    <ol id="map-list" class="places"></ol>
+  </section>
+
+  <section class="about">
+    <details id="about"><summary>データと、使うときの注意</summary><div id="about-body"></div></details>
+    <p class="contact">このアプリへの問い合わせ：ひとり工房 <a href="mailto:hitori.koobo@gmail.com">hitori.koobo@gmail.com</a><br>
+    バス会社や市町村が作ったものではありません。アプリの内容について、バス会社や市町村に問い合わせないでください。</p>
+  </section>
+</main>
+<noscript>このアプリを使うには、JavaScript を有効にしてください。</noscript>
+<script src="vendor/leaflet.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
