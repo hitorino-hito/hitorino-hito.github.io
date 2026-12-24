@@ -96,6 +96,7 @@ const lineOf = (leg) => {
   const p = D.patterns[D.trips[leg.trip][0]], r = D.routes[p[0]];
   return { name: r[1], code: p[1], head: p[2].replace(/[（(].*?[）)]$/, ""), type: r[2] };
 };
+const CHECK = ["まだ照合していません", "主な路線だけ照合済み", "公式の時刻表と照合済み（全路線）"];
 const vehicle = (t) => (t === 0 ? "電車" : t === 4 ? "船" : t === 1501 ? "乗合タクシー" : "バス");
 const stopName = (s) => D.places[D.stops[s][2]].n;
 
@@ -197,7 +198,7 @@ function renderTrip() {
   if (home) h.push(`<div class="card"><h2>帰り方（${r.last ? "最後の便" : "予約が必要な便"}）</h2>${legsHtml(home, b, a)}</div>`);
 
   const ops = [...new Set([...(go || O2 ? (go || O2).legs : []), ...(home ? home.legs : [])].map(opOf))];
-  if (ops.length) h.push(`<div class="card"><h2>出かける前に、事業者の時刻表も確かめてください</h2><p>遅れ・運休・臨時の変更は、このアプリでは分かりません。</p>${ops.map((o) => `<p>${esc(o.name)}（${esc(o.feed)}）${o.tel ? `　電話 <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a>` : ""}<br>${link(o.url) ? `<a href="${link(o.url)}" target="_blank" rel="noopener">公式の案内を開く</a>　` : ""}データの公開日 ${esc(o.updated)}</p>`).join("")}</div>`);
+  if (ops.length) h.push(`<div class="card"><h2>出かける前に、事業者の時刻表も確かめてください</h2><p>遅れ・運休・臨時の変更は、このアプリでは分かりません。</p>${ops.map((o) => `<p>${esc(o.name)}（${esc(o.feed)}）${o.tel ? `　電話 <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a>` : ""}<br>${link(o.url) ? `<a href="${link(o.url)}" target="_blank" rel="noopener">公式の案内を開く</a>　` : ""}データの公開日 ${esc(o.updated)}<br><span class="check c${o.check[0]}">${CHECK[o.check[0]]}</span>${o.check[0] === 1 && o.check[2] !== "主な路線" ? `<br>比べた範囲：${esc(o.check[2])}` : ""}</p>`).join("")}</div>`);
   el.innerHTML = h.filter(Boolean).join("");
 }
 
@@ -212,6 +213,12 @@ function fold(list, at, id) {
 function alerts(r, go, date) {
   const h = [], i = T.dayIndex(date), md = date.slice(5);
   const used = [...new Set([...(go ? go.legs : []), ...(r.last || r.lastBooking ? (r.last || r.lastBooking).legs : [])].map(opOf))];
+  const legs = [...(go ? go.legs : []), ...(r.last || r.lastBooking ? (r.last || r.lastBooking).legs : []), ...(!r.out.length && r.outBooking[0] ? r.outBooking[0].legs : [])];
+  for (const c of D.cautions) {
+    if (!c.days.includes(i) || !legs.some((l) => opOf(l) === D.ops[c.op] && (!c.route || lineOf(l).name === c.route))) continue;
+    const o = D.ops[c.op];
+    h.push(`<div class="note strong"><h2>${esc(o.name)}の時刻に、公式の案内と合わない所があります</h2><p>${esc(c.when)}：${esc(c.text)}</p><p>${o.tel ? `電話 <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a>　` : ""}<a href="${link(c.url)}" target="_blank" rel="noopener">公式の案内を開く</a></p></div>`);
+  }
   const yearEnd = md >= "12-29" || md <= "01-03";
   if (yearEnd || HOLIDAYS.includes(date)) {
     const no = used.filter((o) => !o.special.includes(i));
@@ -237,17 +244,18 @@ function nextDay(date, a, b) {
 /* ---------- 知らせ・共有 ---------- */
 function ics() {
   const r = T.roundTrip(state.date, state.from, state.to), L = r.last;
-  const at = (m) => new Date(Date.parse(state.date + "T00:00:00Z") + (m - 540) * 6e4).toISOString().replace(/[-:]|\.\d+/g, "");
+  // 日本時間のまま書き、TZID を付ける。24 時を過ぎる便は、日付が翌日になる
+  const at = (m) => new Date(Date.parse(state.date + "T00:00:00Z") + m * 6e4).toISOString().replace(/[-:]|\.\d+|Z/g, "");
   const tx = (s) => s.replace(/([,;\\])/g, "\\$1");
-  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hitori-kobo//kaeri-bus//JA", "BEGIN:VEVENT", `UID:${state.date}-${state.from}-${state.to}-${L.dep}@kaeri-bus`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
-    `DTSTART:${at(L.dep)}`, `DTEND:${at(L.reach)}`, `SUMMARY:${tx(`帰りの最後のバス ${clock(L.dep)} ${stopName(L.legs[0].from)}`)}`, `LOCATION:${tx(stopName(L.legs[0].from))}`,
+  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hitori-kobo//kaeri-bus//JA", "BEGIN:VTIMEZONE", "TZID:Asia/Tokyo", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:+0900", "TZOFFSETTO:+0900", "TZNAME:JST", "END:STANDARD", "END:VTIMEZONE", "BEGIN:VEVENT", `UID:${state.date}-${state.from}-${state.to}-${L.dep}@kaeri-bus`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
+    `DTSTART;TZID=Asia/Tokyo:${at(L.dep)}`, `DTEND;TZID=Asia/Tokyo:${at(L.reach)}`, `SUMMARY:${tx(`帰りの最後のバス ${clock(L.dep)} ${stopName(L.legs[0].from)}`)}`, `LOCATION:${tx(stopName(L.legs[0].from))}`,
     `DESCRIPTION:${tx(`${label(state.from)}に${clock(L.reach)}着。遅れや運休は事業者に確かめてください。`)}`, "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT30M", "DESCRIPTION:帰りの最後のバスまで30分です", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const u = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" })), x = document.createElement("a");
   x.href = u; x.download = "帰りの最後のバス.ics"; x.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
 }
 async function share() {
   const L = T.roundTrip(state.date, state.from, state.to).last;
-  const text = `${jday(state.date)} ${label(state.to)}からの帰りの最後のバスは ${clock(L.dep)}（${stopName(L.legs[0].from)} 発）。${label(state.from)}に${clock(L.reach)}着。`;
+  const text = `${jday(state.date)} ${label(state.to)}からの帰りの最後のバスは ${clock(L.dep)}（${stopName(L.legs[0].from)} 発）。${label(state.from)}に${clock(L.reach)}着。時刻は公開データによるものです。お出かけの前に、バス会社の案内でも確かめてください。`;
   try {
     if (navigator.share) await navigator.share({ text, url: location.href });
     else { await navigator.clipboard.writeText(text + "\n" + location.href); $("msg").textContent = "送る文をコピーしました。メールなどに貼り付けてください。"; $("msg").scrollIntoView({ block: "center" }); }
@@ -301,6 +309,9 @@ function about() {
   <h3>計算のしかた</h3><p>乗り換えは2回まで、乗り換えには歩く時間のほかに5分以上の余裕を見ています（事業者が待ち合わせを指定している乗り継ぎを除く）。300メートルまでの距離は歩くものとしています。乗り継ぎの便が待ってくれるとは限りません。予約が必要な便は、最後の便に数えず、分けて示しています。</p>
   <h3>入っていないもの</h3><p>JR と土佐くろしお鉄道の列車、タクシー、停留所の無い区域型の予約バスは入っていません。${D.excluded.map((x) => `${esc(x[0])}の${esc(x[1])}（${esc(x[2])}）`).join("、")}も除いています。遅れや当日の運休は分かりません。</p>
   <h3>公式の時刻表に合わせて直した所</h3>${D.fixes.map((x) => `<p>${jday(x.date)}の${esc(x.name)}：${esc(x.why)}。<a href="${link(x.url)}" target="_blank" rel="noopener">公式の時刻表</a></p>`).join("")}
+  <h3>公式の時刻表と合わないまま、注意を出している所</h3>${D.cautions.map((c) => `<p>${esc(D.ops[c.op].name)}（${esc(c.when)}）：${esc(c.text)}<a href="${link(c.url)}" target="_blank" rel="noopener">公式の案内</a></p>`).join("")}
+  <h3 id="checks">公式の時刻表との照合</h3><p>会社や市町村が案内している時刻表と、このアプリの時刻を比べた結果です。照合した日より後の変更は、反映されていないことがあります。</p>
+  ${[2, 1, 0].map((k) => { const g = D.ops.filter((o) => o.check[0] === k); return `<p><span class="check c${k}">${CHECK[k]}</span>（${g.length}件）</p><ul class="checks">${g.map((o) => `<li>${esc(o.name)}（${esc(o.feed)}）${k ? `<br>照合した日 ${jday(o.check[1])}　比べた範囲：${esc(o.check[2])}` : ""}</li>`).join("")}</ul>`; }).join("")}
   <h3>時刻のデータ</h3><p><a href="https://gtfs-data.jp/" target="_blank" rel="noopener">GTFS データリポジトリ</a>で公開されている次の ${D.ops.length} 件（クリエイティブ・コモンズ 表示 4.0 国際）を加工して作りました。取り込んだ日：${esc(D.built)}</p>
   <table>${D.ops.map((o) => `<tr><td>${esc(o.name)}<br><a href="${link(o.page)}" target="_blank" rel="noopener">${esc(o.feed)}</a></td><td><a href="${link(o.licenseUrl)}" target="_blank" rel="noopener">${esc(o.license)}</a><br>${esc(o.from)} から ${esc(o.to)}${o.trips ? "" : "<br>この期間の運行日が入っていないため、表示されません"}</td></tr>`).join("")}</table>
   <h3>地図と市町村名</h3><p>地図は国土地理院の地理院タイルです。市町村名は「国土数値情報（行政区域データ）」（国土交通省、CC BY 4.0）を加工して付けました。地図の表示には Leaflet（BSD 2-Clause）を使っています。</p>

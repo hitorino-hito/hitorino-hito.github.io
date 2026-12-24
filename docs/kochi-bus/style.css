@@ -53,6 +53,10 @@ input[type=text],input[type=date]{width:100%;min-width:0;height:52px;padding:0 1
 .note p{margin:4px 0}
 .note.strong{background:var(--rust-soft);border-color:#e2ab95}
 .note.strong h2{color:var(--rust)}
+.check{font-weight:700}
+.check.c1{color:var(--gold)}
+.check.c0{color:var(--rust)}
+.checks{margin:0 0 10px;padding-left:1.2em;font-size:14px}
 .rows{list-style:none;margin:0;padding:0}
 .rows>li{border-top:1px solid var(--line)}
 .rows>li:first-child{border-top:0}
