@@ -215,7 +215,7 @@ function alerts(r, go, date) {
   const used = [...new Set([...(go ? go.legs : []), ...(r.last || r.lastBooking ? (r.last || r.lastBooking).legs : [])].map(opOf))];
   const legs = [...(go ? go.legs : []), ...(r.last || r.lastBooking ? (r.last || r.lastBooking).legs : []), ...(!r.out.length && r.outBooking[0] ? r.outBooking[0].legs : [])];
   for (const c of D.cautions) {
-    if (!c.days.includes(i) || !legs.some((l) => opOf(l) === D.ops[c.op] && (!c.route || lineOf(l).name === c.route))) continue;
+    if (!c.days.includes(i) || !legs.some((l) => opOf(l) === D.ops[c.op] && (!c.route || lineOf(l).name === c.route) && (!c.at.length || c.at.some(([n, t]) => stopName(l.from) === n && clock(l.dep) === t || stopName(l.to) === n && clock(l.arr) === t)))) continue;
     const o = D.ops[c.op];
     h.push(`<div class="note strong"><h2>${esc(o.name)}の時刻に、公式の案内と合わない所があります</h2><p>${esc(c.when)}：${esc(c.text)}</p><p>${o.tel ? `電話 <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a>　` : ""}<a href="${link(c.url)}" target="_blank" rel="noopener">公式の案内を開く</a></p></div>`);
   }
