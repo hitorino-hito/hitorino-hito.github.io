@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 つの質問で分かる、あなたの充電のくせ - でんぐせ</title>
+<meta name="description" content="スマートフォンの充電のしかたについての 6 つの質問で、ためこみ派・ギリギリ派・こまめ派・バランス派のどのタイプに近いかが分かります。1 分で終わる遊びの診断です。電池の劣化を調べるものではありません。">
+<link rel="canonical" href="https://hitorino-hito.github.io/denguse/shindan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="でんぐせ">
+<meta property="og:title" content="6 つの質問で分かる、あなたの充電のくせ">
+<meta property="og:description" content="ためこみ派、ギリギリ派、こまめ派、バランス派。あなたの充電は、どのタイプに近いでしょうか。1 分で終わる遊びの診断です。">
+<meta property="og:url" content="https://hitorino-hito.github.io/denguse/shindan.html">
+<meta property="og:image" content="https://hitorino-hito.github.io/denguse/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="でんぐせのアイコン・名前・「性格が変わる バッテリーウィジェット」の言葉の横に、「ホーム画面で電池の顔がわかる」「充電し忘れをお知らせ」「つつくとおしゃべり」の 3 枚の画面を並べた画像">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 色・文字・余白は style.css と同じ値。このページは 1 枚で完結させるため、使う分だけをここに写している。外の読み込みと計測は無い -->
+<style>
+:root {
+  color-scheme: light dark;
+  --ink: #2A2225;
+  --muted: #6E676B;
+  --bg: #F7F8F4;
+  --card: #FFFFFF;
+  --line: #E3E2DD;
+  --edge: #8C858A;
+  --accent: #2F7A3D;
+  --accent-ink: #FFFFFF;
+  --accent-hover: #276833;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #EEEAE8;
+    --muted: #B5ADB1;
+    --bg: #1C1819;
+    --card: #282224;
+    --line: #3D3538;
+    --edge: #8A8186;
+    --accent: #7CC98A;
+    --accent-ink: #13200F;
+    --accent-hover: #93D59F;
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: var(--ink); --edge: var(--ink); }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+.site-header { border-bottom: 2px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; min-height: 3.5rem; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: underline; }
+main { padding: 1.5rem 0 2.5rem; }
+h1 { font-size: 1.625rem; line-height: 1.4; margin: 0 0 1.25rem; letter-spacing: 0.02em; }
+h2 { font-size: 1.1875rem; line-height: 1.5; margin: 2.5rem 0 0.5rem; }
+h1, h2 { word-break: auto-phrase; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; } /* 画面が替わったときに読み上げの位置を移すためだけに使う */
+p { margin: 0 0 1rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.note { color: var(--muted); font-size: 0.9375rem; }
+.box { padding: 0.9rem 1.1rem; border: 2px solid var(--line); border-radius: 1rem; background: var(--card); }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.main-button, .store-button {
+  display: inline-block;
+  min-height: 3.25rem;
+  margin: 0.5rem 0 1.25rem;
+  padding: 0.7rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.main-button:hover, .store-button:hover { background: var(--accent-hover); }
+.main-button:active, .store-button:active { filter: brightness(0.9); }
+.sub-button {
+  display: inline-block;
+  min-height: 3rem;
+  padding: 0.55rem 1.25rem;
+  border: 2px solid var(--edge);
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+}
+.choice {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--edge);
+  border-radius: 1rem;
+  background: var(--card);
+  line-height: 1.5;
+  text-align: left;
+}
+.choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+.choice:active, .sub-button:active { background: var(--bg); }
+@media (hover: hover) {
+  .choice:hover, .sub-button:hover { border-color: var(--accent); }
+}
+
+.count { margin: 0 0 0.4rem; color: var(--muted); font-size: 0.9375rem; }
+.bar { height: 0.5rem; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar span { display: block; width: 0; height: 100%; background: var(--accent); }
+#q-title { margin: 1.25rem 0 1rem; }
+
+.type h2 { margin: 0 0 1rem; font-size: 1.5rem; /* 13 字が 375 の幅で 1 行に入る大きさ */ line-height: 1.4; text-align: center; }
+/* 絵は濃い線の絵のため、ダークモードでも明るい台に載せて輪郭を見せる（紹介ページの 3 体の絵と同じ） */
+.art { width: 13rem; max-width: 100%; margin: 0 auto 1rem; padding: 0.75rem; border-radius: 1.5rem; background: #FFFFFF; border: 2px solid var(--line); }
+.art:empty { display: none; }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pair .choice { margin: 0; text-align: center; padding: 0.75rem 0.5rem; }
+#pair-text { margin: 1rem 0 0; }
+#share-status { margin: 0.75rem 0 0; }
+#share-text { display: block; width: 100%; min-height: 8rem; margin: 0.5rem 0 0; padding: 0.75rem; border: 2px solid var(--edge); border-radius: 0.75rem; background: var(--card); color: var(--ink); font: inherit; }
+.again { margin: 2.5rem 0 0; text-align: center; }
+
+.site-footer { border-top: 2px solid var(--line); color: var(--muted); font-size: 1rem; }
+.site-footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.site-footer a { color: var(--muted); display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="./">でんぐせ</a></div></header>
+<main>
+<div class="wrap">
+
+<section id="intro">
+<h1 id="intro-title" tabindex="-1">6 つの質問で分かる、あなたの充電のくせ</h1>
+<p>スマートフォンの充電のしかたについて、<span style="white-space: nowrap">6 つの質問</span>に答えてください。「ためこみ派」「ギリギリ派」「こまめ派」「バランス派」の、どのタイプに近いかが分かります。1 分ほどで終わります。</p>
+<!-- 次の案内は、スクリプトが動かないときだけ残る（動いたときは、スクリプトの最後で隠す） -->
+<p id="nojs" class="box">この診断は、JavaScript が動くブラウザーで使えます。4 つのタイプの説明は、<a href="./">でんぐせの紹介ページ</a>で読めます。</p>
+<button id="start" class="main-button" type="button" hidden>質問を始める</button>
+<p class="note">これは遊びの診断です。電池の劣化を調べるものではありません。答えと結果は、このページの中だけで使い、どこにも送りません。</p>
+</section>
+
+<section id="quiz" aria-labelledby="q-title" hidden>
+<p id="q-count" class="count"></p>
+<div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+<h2 id="q-title" tabindex="-1"></h2>
+<div id="choices" role="group" aria-labelledby="q-title"></div>
+<button id="back" class="sub-button" type="button">前の質問に戻る</button>
+</section>
+
+<section id="result" hidden>
+<!-- 絵は、アプリに入っている characters.js から tools/build_and_check.py が作り、ART の印の間に入れる -->
+<article class="type" id="type-hoard" hidden>
+<h2 tabindex="-1">あなたは「ためこみ派」です</h2>
+<div class="art" data-art="hoard" data-label="かかえた電池の表示面に、金貨の山が積み上がったでんちくん"><!--ART:hoard--><svg viewBox="0 0 120 120" role="img" aria-label="かかえた電池の表示面に、金貨の山が積み上がったでんちくん"><filter id="hoard-wob-denchi" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#hoard-wob-denchi)"><ellipse cx="60" cy="110" rx="40" ry="3.2" fill="rgba(0,0,0,.13)"/><path d="M100 103.5C108 104.5 113.5 102.5 116.5 98.5" fill="none" stroke="#2A2225" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 103.5C108 104.5 113.5 102.5 116.5 98.5" fill="none" stroke="#94643F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="37" cy="107.5" rx="12.5" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><path d="M32 105.2V109.4M37 104.6V110M42 105.2V109.4" fill="none" stroke="rgba(42,34,37,.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="83" cy="107.5" rx="12.5" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><path d="M78 105.2V109.4M83 104.6V110M88 105.2V109.4" fill="none" stroke="rgba(42,34,37,.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 34H76A34 34 0 0 1 110 68V74A34 34 0 0 1 76 108H44A34 34 0 0 1 10 74V68A34 34 0 0 1 44 34Z" fill="#94643F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(0 0) rotate(0 60 46)"><ellipse cx="27" cy="21" rx="4.4" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><ellipse cx="93" cy="21" rx="4.4" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><ellipse cx="60" cy="26" rx="34" ry="19.5" fill="#F6E8D2" stroke="#2A2225" stroke-width="2"/><ellipse cx="37.5" cy="31.5" rx="4.2" ry="2.6" fill="#F6A8B4"/><ellipse cx="82.5" cy="31.5" rx="4.2" ry="2.6" fill="#F6A8B4"/><path d="M44 35.2L27 32.6M44 38.4L25.5 38.8M44.8 41.4L28 44.8" fill="none" stroke="#2A2225" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.00 35.2L93.00 32.6M76.00 38.4L94.50 38.8M75.20 41.4L92.00 44.8" fill="none" stroke="#2A2225" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="53" cy="38.6" rx="7.8" ry="6.2" fill="#FFFDF6" stroke="#2A2225" stroke-width="1.6"/><ellipse cx="67" cy="38.6" rx="7.8" ry="6.2" fill="#FFFDF6" stroke="#2A2225" stroke-width="1.6"/><circle cx="47.4" cy="37.2" r=".95" fill="#2A2225"/><circle cx="72.6" cy="37.2" r=".95" fill="#2A2225"/><circle cx="50.6" cy="35.6" r=".95" fill="#2A2225"/><circle cx="69.4" cy="35.6" r=".95" fill="#2A2225"/><circle cx="49.4" cy="40.4" r=".95" fill="#2A2225"/><circle cx="70.6" cy="40.4" r=".95" fill="#2A2225"/><ellipse cx="46.5" cy="23.5" rx="3.9" ry="4.8" fill="#2A2225"/><circle cx="47.8" cy="21.9" r="1.4" fill="#fff"/><ellipse cx="73.5" cy="23.5" rx="3.9" ry="4.8" fill="#2A2225"/><circle cx="74.8" cy="21.9" r="1.4" fill="#fff"/><path d="M52.4 29.4C52.4 25.8 67.6 25.8 67.6 29.4C67.6 33.4 62.8 36.4 60 36.4C57.2 36.4 52.4 33.4 52.4 29.4Z" fill="#3A2A2B" stroke="#2A2225" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="56.6" cy="28.4" rx="2.1" ry=".9" fill="#7A6566"/><path d="M60 36.5V38.8M60 38.8Q56.6 42.6 53.4 39.6M60 38.8Q63.4 42.6 66.6 39.6" fill="none" stroke="#2A2225" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M103 66H105.5A3 3 0 0 1 108.5 69V85A3 3 0 0 1 105.5 88H103A3 3 0 0 1 100 85V69A3 3 0 0 1 103 66Z" fill="#D9DCE3" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 47H88A14 14 0 0 1 102 61V93A14 14 0 0 1 88 107H30A14 14 0 0 1 16 93V61A14 14 0 0 1 30 47Z" fill="#A9DB78" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M31.5 51H86.5A10.5 10.5 0 0 1 97 61.5V92.5A10.5 10.5 0 0 1 86.5 103H31.5A10.5 10.5 0 0 1 21 92.5V61.5A10.5 10.5 0 0 1 31.5 51Z" fill="#FFFDF6" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(-28.99 -51.38) scale(1.442)"><path d="M43.5 94.5V98.9A16.5 6 0 0 0 76.5 98.9V94.5Z" fill="#EDAE22" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><ellipse cx="60" cy="94.5" rx="16.5" ry="6" fill="#FFDF5A" stroke="#2A2225" stroke-width="2"/><path d="M45.5 89.3V93.7A16.5 6 0 0 0 78.5 93.7V89.3Z" fill="#EDAE22" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><ellipse cx="62" cy="89.3" rx="16.5" ry="6" fill="#FFDF5A" stroke="#2A2225" stroke-width="2"/><path d="M41.9 84.1V88.5A16.5 6 0 0 0 74.9 88.5V84.1Z" fill="#EDAE22" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><ellipse cx="58.4" cy="84.1" rx="16.5" ry="6" fill="#FFDF5A" stroke="#2A2225" stroke-width="2"/><path d="M44.7 78.9V83.30000000000001A16.5 6 0 0 0 77.7 83.30000000000001V78.9Z" fill="#EDAE22" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><ellipse cx="61.2" cy="78.9" rx="16.5" ry="6" fill="#FFDF5A" stroke="#2A2225" stroke-width="2"/><ellipse cx="61.2" cy="78.9" rx="12.3" ry="4.1" fill="none" stroke="#EDAE22" stroke-width="1.4"/><path d="M56.7 77.30000000000001L61.2 79.30000000000001L65.7 77.30000000000001M61.2 79.30000000000001V81.5M58 79.80000000000001H64.4" fill="none" stroke="#C98A12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="31" cy="47.5" rx="8.6" ry="5.6" fill="#94643F" stroke="#2A2225" stroke-width="2"/><path d="M28 46.4V49.6M31.4 46V50" fill="none" stroke="rgba(42,34,37,.5)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="89" cy="47.5" rx="8.6" ry="5.6" fill="#94643F" stroke="#2A2225" stroke-width="2"/><path d="M86.4 46V50M89.8 46.4V49.6" fill="none" stroke="rgba(42,34,37,.5)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><!--/ART:hoard--></div>
+<p><strong>満充電のまま、充電器につないでおく時間が長いタイプ</strong>です。満タンでないと、どうにも落ち着かないのではないでしょうか。</p>
+<p class="note">アプリでは、ためこみ派のでんちくんの電池に、金貨が積み上がります。「備えは多いほど安心です」</p>
+</article>
+<article class="type" id="type-edge" hidden>
+<h2 tabindex="-1">あなたは「ギリギリ派」です</h2>
+<div class="art" data-art="edge" data-label="火にかけたフライパンに乗っている、もちまる"><!--ART:edge--><svg viewBox="0 0 120 120" role="img" aria-label="火にかけたフライパンに乗っている、もちまる"><filter id="edge-wob-mochi" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#edge-wob-mochi)"><g transform="translate(60 113) scale(0.840) translate(-60 -113)"><ellipse cx="60" cy="112.5" rx="46" ry="3" fill="rgba(0,0,0,.13)"/><path d="M18.5 113C15.5 107.6 24.2 105.56 26 101C27.8 105.56 36.5 107.6 33.5 113Z" fill="#FF8A1F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22.25 113C19.25 110.03 25.1 108.908 26 106.4C26.9 108.908 32.75 110.03 29.75 113Z" fill="#FFE07A"/><path d="M35 113C32 106.7 41.08 104.32 43 99C44.92 104.32 54 106.7 51 113Z" fill="#FF8A1F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M39 113C36 109.535 42.04 108.226 43 105.3C43.96 108.226 50 109.535 47 113Z" fill="#FFE07A"/><path d="M52 113C49 107.375 58.08 105.25 60 100.5C61.92 105.25 71 107.375 68 113Z" fill="#FF8A1F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 113C53 109.90625 59.04 108.7375 60 106.125C60.96 108.7375 67 109.90625 64 113Z" fill="#FFE07A"/><path d="M69 113C66 106.7 75.08 104.32 77 99C78.92 104.32 88 106.7 85 113Z" fill="#FF8A1F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M73 113C70 109.535 76.04 108.226 77 105.3C77.96 108.226 84 109.535 81 113Z" fill="#FFE07A"/><path d="M86.5 113C83.5 107.6 92.2 105.56 94 101C95.8 105.56 104.5 107.6 101.5 113Z" fill="#FF8A1F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M90.25 113C87.25 110.03 93.1 108.908 94 106.4C94.9 108.908 100.75 110.03 97.75 113Z" fill="#FFE07A"/><path d="M8 88Q60 79 112 88Z" fill="#5A6070" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(0 -8)"><clipPath id="edge-k0"><path d="M60 104C49.26 104.00 41.74 104.00 31.00 102.84C21.37 101.69 14.37 95.90 16.00 84.32C18.16 68.12 36.37 57.70 60.00 57.70C83.63 57.70 101.84 68.12 104.00 84.32C105.63 95.90 98.63 101.69 89.00 102.84C78.26 104.00 70.74 104.00 60.00 104.00Z"/></clipPath><path d="M60 104C49.26 104.00 41.74 104.00 31.00 102.84C21.37 101.69 14.37 95.90 16.00 84.32C18.16 68.12 36.37 57.70 60.00 57.70C83.63 57.70 101.84 68.12 104.00 84.32C105.63 95.90 98.63 101.69 89.00 102.84C78.26 104.00 70.74 104.00 60.00 104.00Z" fill="#FFFFFF"/><g clip-path="url(#edge-k0)"><path d="M7.0 87.8C15.0 99.4 32.3 99.4 60 99.4C87.7 99.4 105.0 99.4 113.0 87.8V110.0H7.0Z" fill="#E7E1EC"/><path d="M26.1 75.8Q28.3 70.7 32.7 67.4" fill="none" stroke="#D6CFDC" stroke-width="2.6" stroke-linecap="round"/><circle cx="38.0" cy="64.6" r="1.4" fill="#D6CFDC"/><circle cx="50.3" cy="63.5" r=".7" fill="#DCD6E2"/><circle cx="60.0" cy="61.2" r=".7" fill="#DCD6E2"/><circle cx="68.8" cy="62.8" r=".7" fill="#DCD6E2"/><circle cx="77.2" cy="63.5" r=".7" fill="#DCD6E2"/><circle cx="84.6" cy="68.1" r=".7" fill="#DCD6E2"/><circle cx="64.4" cy="66.3" r=".7" fill="#DCD6E2"/><circle cx="91.2" cy="75.1" r=".7" fill="#DCD6E2"/></g><path d="M60 104C49.26 104.00 41.74 104.00 31.00 102.84C21.37 101.69 14.37 95.90 16.00 84.32C18.16 68.12 36.37 57.70 60.00 57.70C83.63 57.70 101.84 68.12 104.00 84.32C105.63 95.90 98.63 101.69 89.00 102.84C78.26 104.00 70.74 104.00 60.00 104.00Z" fill="none" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><clipPath id="edge-e1"><ellipse cx="53.12" cy="77.85" rx="6.4799999999999995" ry="8.549999999999999"/></clipPath><ellipse cx="53.12" cy="77.85" rx="6.4799999999999995" ry="8.549999999999999" fill="#fff"/><g clip-path="url(#edge-e1)"><circle cx="54.9344" cy="78.87599999999999" r="2.6999999999999997" fill="#2A2225"/><circle cx="55.834399999999995" cy="77.79599999999999" r="0.9" fill="#fff"/></g><ellipse cx="53.12" cy="77.85" rx="6.4799999999999995" ry="8.549999999999999" fill="none" stroke="#2A2225" stroke-width="2"/><clipPath id="edge-e2"><ellipse cx="66.88" cy="77.85" rx="6.4799999999999995" ry="8.549999999999999"/></clipPath><ellipse cx="66.88" cy="77.85" rx="6.4799999999999995" ry="8.549999999999999" fill="#fff"/><g clip-path="url(#edge-e2)"><circle cx="65.06559999999999" cy="78.87599999999999" r="2.6999999999999997" fill="#2A2225"/><circle cx="65.9656" cy="77.79599999999999" r="0.9" fill="#fff"/></g><ellipse cx="66.88" cy="77.85" rx="6.4799999999999995" ry="8.549999999999999" fill="none" stroke="#2A2225" stroke-width="2"/><path d="M55 91.85Q60 96.35 65 91.85" fill="none" stroke="#2A2225" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><g class="cf-extra"><clipPath id="edge-hb3"><path d="M60 104C49.26 104.00 41.74 104.00 31.00 102.84C21.37 101.69 14.37 95.90 16.00 84.32C18.16 68.12 36.37 57.70 60.00 57.70C83.63 57.70 101.84 68.12 104.00 84.32C105.63 95.90 98.63 101.69 89.00 102.84C78.26 104.00 70.74 104.00 60.00 104.00Z"/></clipPath><path d="M88.3443287037037 64.53L96.3443287037037 59.53" fill="none" stroke="#2A2225" stroke-width="4.800000000000001" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.3443287037037 64.53L96.3443287037037 59.53" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.3443287037037 65.53L97.3443287037037 69.53" fill="none" stroke="#2A2225" stroke-width="4.800000000000001" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.3443287037037 65.53L97.3443287037037 69.53" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#edge-hb3)"><rect x="0" y="62.330000000000005" width="120" height="4.399999999999999" fill="#E5484D"/><circle cx="14" cy="64.53" r="1" fill="#fff"/><circle cx="21" cy="64.53" r="1" fill="#fff"/><circle cx="28" cy="64.53" r="1" fill="#fff"/><circle cx="35" cy="64.53" r="1" fill="#fff"/><circle cx="42" cy="64.53" r="1" fill="#fff"/><circle cx="49" cy="64.53" r="1" fill="#fff"/><circle cx="56" cy="64.53" r="1" fill="#fff"/><circle cx="63" cy="64.53" r="1" fill="#fff"/><circle cx="70" cy="64.53" r="1" fill="#fff"/><circle cx="77" cy="64.53" r="1" fill="#fff"/><circle cx="84" cy="64.53" r="1" fill="#fff"/><circle cx="91" cy="64.53" r="1" fill="#fff"/><circle cx="98" cy="64.53" r="1" fill="#fff"/><circle cx="105" cy="64.53" r="1" fill="#fff"/><path d="M0 62.330000000000005H120M0 66.73H120" fill="none" stroke="#2A2225" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g><circle cx="87.3443287037037" cy="64.53" r="3" fill="#E5484D" stroke="#2A2225" stroke-width="1.6"/></g></g><path d="M110 91L128.5 83.5" fill="none" stroke="#2A2225" stroke-width="8" stroke-linecap="round"/><path d="M110 91L128.5 83.5" fill="none" stroke="#3A3F4A" stroke-width="5.4" stroke-linecap="round"/><circle cx="126.5" cy="84.3" r="1.5" fill="#B5BBC4"/><path d="M8 88H112L105.5 99Q104.5 101.5 101 101.5H19Q15.5 101.5 14.5 99Z" fill="#3A3F4A" stroke="#2A2225" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 91H107" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/></g></g></svg><!--/ART:edge--></div>
+<p><strong>残量が少なくなるまで使ってから、充電することが多いタイプ</strong>です。「まだ使える」と、よく思っていませんか。</p>
+<p class="note">アプリでは、ギリギリ派のもちまるの座布団が、火にかけたフライパンに変わります。「ちょっと、あったかいね」</p>
+</article>
+<article class="type" id="type-nibble" hidden>
+<h2 tabindex="-1">あなたは「こまめ派」です</h2>
+<div class="art" data-art="nibble" data-label="しっぽの先が、じょうろに変わったコンセねこ"><!--ART:nibble--><svg viewBox="0 0 120 120" role="img" aria-label="しっぽの先が、じょうろに変わったコンセねこ"><filter id="nibble-wob-neko" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="15"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#nibble-wob-neko)"><ellipse cx="62" cy="107" rx="30" ry="3.2" fill="rgba(0,0,0,.13)"/><g transform="translate(0 0)"><path d="M69.00 101.00C75.10 102.83 76.36 87.90 77.33 74.39" fill="none" stroke="#2A2225" stroke-width="11.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.00 101.00C75.10 102.83 76.36 87.90 77.33 74.39" fill="none" stroke="#F7BE6A" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.03 94.70L77.90 96.86" fill="none" stroke="#E29A43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M72.29 88.86L79.41 89.96" fill="none" stroke="#E29A43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.17 81.39L80.34 82.04" fill="none" stroke="#E29A43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.33 74.39C77.95 65.77 78.44 57.73 80.00 55.00C82.00 51.50 85.50 50.50 89.50 51.50" fill="none" stroke="#2A2225" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.33 74.39C77.95 65.77 78.44 57.73 80.00 55.00C82.00 51.50 85.50 50.50 89.50 51.50" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(84.5 71.5) rotate(20) scale(0.9)"><path d="M-8 -10C-12 -27 10 -27 8 -10" fill="none" stroke="#2A2225" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -10C-12 -27 10 -27 8 -10" fill="none" stroke="#3E97B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 2L25 -12L29 -7.5L10 11Z" fill="#58B7D8" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="27.5" cy="-10.5" rx="3.6" ry="8" transform="rotate(42 27.5 -10.5)" fill="#3E97B8" stroke="#2A2225" stroke-width="2"/><path d="M-10.5 -11H10.5L12.5 12Q12.5 13.5 11 13.5H-11Q-12.5 13.5 -12.5 12Z" fill="#58B7D8" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11 -5.5H11" fill="none" stroke="#3E97B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M112.916253462729 76.57595066602636C116.336253462729 80.71595066602636 115.886253462729 83.95595066602635 112.916253462729 83.95595066602635C109.946253462729 83.95595066602635 109.496253462729 80.71595066602636 112.916253462729 76.57595066602636Z" fill="#7CCBF2" stroke="#2A2225" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M107.51625346272901 86.30495066602636C111.449253462729 91.06595066602635 110.931753462729 94.79195066602635 107.51625346272901 94.79195066602635C104.10075346272902 94.79195066602635 103.58325346272902 91.06595066602635 107.51625346272901 86.30495066602636Z" fill="#7CCBF2" stroke="#2A2225" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M114.26625346272901 96.78995066602636C117.34425346272901 100.51595066602636 116.93925346272901 103.43195066602635 114.26625346272901 103.43195066602635C111.59325346272901 103.43195066602635 111.18825346272901 100.51595066602636 114.26625346272901 96.78995066602636Z" fill="#7CCBF2" stroke="#2A2225" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(77.33 74.39) rotate(-85.9)"><rect x="-3.2" y="-4.4" width="6.4" height="8.8" rx="1.6" fill="#C9C4BC" stroke="#2A2225" stroke-width="2"/></g></g><g transform="translate(-14 0)"><path d="M45 61C37 68 33.5 84 35 98C35.5 103.5 39 106 44 106H76C81 106 84.5 103.5 85 98C86.5 84 83 68 75 61Z" fill="#F7BE6A"/><path d="M51 63C48.5 72 50.5 84 60 88C69.5 84 71.5 72 69 63Z" fill="#FFF4E3"/><path d="M36 82L42 84M35.5 90L41.5 91" fill="none" stroke="#E29A43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.00 82L78.00 84M84.50 90L78.50 91" fill="none" stroke="#E29A43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 61C37 68 33.5 84 35 98C35.5 103.5 39 106 44 106H76C81 106 84.5 103.5 85 98C86.5 84 83 68 75 61Z" fill="none" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.5 97C38 89 45 86 49 92" fill="none" stroke="#2A2225" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.50 97C82.00 89 75.00 86 71.00 92" fill="none" stroke="#2A2225" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 88V101" fill="none" stroke="#2A2225" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.5 106C46 101.5 48.5 99.5 52 99.5C55.5 99.5 57.5 101.5 57 106Z" fill="#FFF4E3" stroke="#2A2225" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M67 88V101" fill="none" stroke="#2A2225" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.50 106C74.00 101.5 71.50 99.5 68.00 99.5C64.50 99.5 62.50 101.5 63.00 106Z" fill="#FFF4E3" stroke="#2A2225" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(0 -2) rotate(-5 60 50)"><g transform="rotate(0 46 28)"><path d="M37 33L35 9Q36 5.5 39.5 7L56 22Z" fill="#F7BE6A" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.5 27L39.5 13.5L51 22.5Z" fill="#F6A8B4"/></g><g transform="rotate(0 74 28)"><path d="M83.00 33L85.00 9Q84.00 5.5 80.50 7L64.00 22Z" fill="#F7BE6A" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M79.50 27L80.50 13.5L69.00 22.5Z" fill="#F6A8B4"/></g><path d="M33 41C33 27 45 20 60 20C75 20 87 27 87 41C87 47 85.5 51 83 54L89 56.5L81.5 59C77.5 65 69.5 68 60 68C50.5 68 42.5 65 38.5 59L31 56.5L37 54C34.5 51 33 47 33 41Z" fill="#F7BE6A"/><path d="M53.5 21.5L56.5 31L59 21Z M61 21L63.5 30L66.5 21.5Z" fill="#E29A43"/><path d="M34 46L40 47M35 51L40.5 51" fill="none" stroke="#E29A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.00 46L80.00 47M85.00 51L79.50 51" fill="none" stroke="#E29A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 55C49 50 54 48 60 50.5C66 48 71 50 71 55C71 61 65 63.5 60 61.5C55 63.5 49 61 49 55Z" fill="#FFF4E3"/><path d="M33 41C33 27 45 20 60 20C75 20 87 27 87 41C87 47 85.5 51 83 54L89 56.5L81.5 59C77.5 65 69.5 68 60 68C50.5 68 42.5 65 38.5 59L31 56.5L37 54C34.5 51 33 47 33 41Z" fill="none" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><clipPath id="nibble-nk4"><path d="M41.6 39.28L56.4 39.68000000000001L56.4 42.6Q49 52.52 41.6 42.6Z"/></clipPath><path d="M41.6 39.28L56.4 39.68000000000001L56.4 42.6Q49 52.52 41.6 42.6Z" fill="#fff"/><g clip-path="url(#nibble-nk4)"><ellipse cx="51.8" cy="44.336" rx="2.8" ry="3.4" fill="#2A2225"/><circle cx="52.8" cy="42.936" r="1.05" fill="#fff"/></g><path d="M41.6 39.28L56.4 39.68000000000001L56.4 42.6Q49 52.52 41.6 42.6Z" fill="none" stroke="#2A2225" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.800000000000004 38.980000000000004L57.199999999999996 39.38000000000001" fill="none" stroke="#2A2225" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="nibble-nk5"><path d="M63.6 39.68000000000001L78.4 39.28L78.4 42.6Q71 52.52 63.6 42.6Z"/></clipPath><path d="M63.6 39.68000000000001L78.4 39.28L78.4 42.6Q71 52.52 63.6 42.6Z" fill="#fff"/><g clip-path="url(#nibble-nk5)"><ellipse cx="73.8" cy="44.336" rx="2.8" ry="3.4" fill="#2A2225"/><circle cx="74.8" cy="42.936" r="1.05" fill="#fff"/></g><path d="M63.6 39.68000000000001L78.4 39.28L78.4 42.6Q71 52.52 63.6 42.6Z" fill="none" stroke="#2A2225" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M62.800000000000004 39.38000000000001L79.2 38.980000000000004" fill="none" stroke="#2A2225" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57.5 51.2H62.5L60 54Z" fill="#F6A8B4" stroke="#2A2225" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M56.6 57.4L58.4 61.6L60.4 57.6Z" fill="#fff" stroke="#2A2225" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M53.5 57Q58 58.4 62 57.2Q65.6 56 68 52.4" fill="none" stroke="#2A2225" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 53.5L28 51.5M40.5 56.5L29 58" fill="none" stroke="#2A2225" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M80.00 53.5L92.00 51.5M79.50 56.5L91.00 58" fill="none" stroke="#2A2225" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg><!--/ART:nibble--></div>
+<p><strong>残量が中くらいのうちに充電し、満充電の手前で外すことが多いタイプ</strong>です。少しずつ足すのが、性に合っているようです。</p>
+<p class="note">アプリでは、こまめ派のコンセねこのしっぽの先が、じょうろに変わります。「ちょっとずつな」</p>
+</article>
+<article class="type" id="type-balanced" hidden>
+<h2 tabindex="-1">あなたは「バランス派」です</h2>
+<div class="art" data-art="balanced" data-label="かかえた電池の表示面に、四つのハートが並んだでんちくん"><!--ART:balanced--><svg viewBox="0 0 120 120" role="img" aria-label="かかえた電池の表示面に、四つのハートが並んだでんちくん"><filter id="balanced-wob-denchi" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#balanced-wob-denchi)"><ellipse cx="60" cy="110" rx="40" ry="3.2" fill="rgba(0,0,0,.13)"/><path d="M100 103.5C108 104.5 113.5 102.5 116.5 98.5" fill="none" stroke="#2A2225" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 103.5C108 104.5 113.5 102.5 116.5 98.5" fill="none" stroke="#94643F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="37" cy="107.5" rx="12.5" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><path d="M32 105.2V109.4M37 104.6V110M42 105.2V109.4" fill="none" stroke="rgba(42,34,37,.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="83" cy="107.5" rx="12.5" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><path d="M78 105.2V109.4M83 104.6V110M88 105.2V109.4" fill="none" stroke="rgba(42,34,37,.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 34H76A34 34 0 0 1 110 68V74A34 34 0 0 1 76 108H44A34 34 0 0 1 10 74V68A34 34 0 0 1 44 34Z" fill="#94643F" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(0 0) rotate(0 60 46)"><ellipse cx="27" cy="21" rx="4.4" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><ellipse cx="93" cy="21" rx="4.4" ry="4.8" fill="#6E4A32" stroke="#2A2225" stroke-width="2"/><ellipse cx="60" cy="26" rx="34" ry="19.5" fill="#F6E8D2" stroke="#2A2225" stroke-width="2"/><ellipse cx="37.5" cy="31.5" rx="4.2" ry="2.6" fill="#F6A8B4"/><ellipse cx="82.5" cy="31.5" rx="4.2" ry="2.6" fill="#F6A8B4"/><path d="M44 35.2L27 32.6M44 38.4L25.5 38.8M44.8 41.4L28 44.8" fill="none" stroke="#2A2225" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.00 35.2L93.00 32.6M76.00 38.4L94.50 38.8M75.20 41.4L92.00 44.8" fill="none" stroke="#2A2225" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="53" cy="38.6" rx="7.8" ry="6.2" fill="#FFFDF6" stroke="#2A2225" stroke-width="1.6"/><ellipse cx="67" cy="38.6" rx="7.8" ry="6.2" fill="#FFFDF6" stroke="#2A2225" stroke-width="1.6"/><circle cx="47.4" cy="37.2" r=".95" fill="#2A2225"/><circle cx="72.6" cy="37.2" r=".95" fill="#2A2225"/><circle cx="50.6" cy="35.6" r=".95" fill="#2A2225"/><circle cx="69.4" cy="35.6" r=".95" fill="#2A2225"/><circle cx="49.4" cy="40.4" r=".95" fill="#2A2225"/><circle cx="70.6" cy="40.4" r=".95" fill="#2A2225"/><ellipse cx="46.5" cy="23.5" rx="3.9" ry="4.8" fill="#2A2225"/><circle cx="47.8" cy="21.9" r="1.4" fill="#fff"/><ellipse cx="73.5" cy="23.5" rx="3.9" ry="4.8" fill="#2A2225"/><circle cx="74.8" cy="21.9" r="1.4" fill="#fff"/><path d="M52.4 29.4C52.4 25.8 67.6 25.8 67.6 29.4C67.6 33.4 62.8 36.4 60 36.4C57.2 36.4 52.4 33.4 52.4 29.4Z" fill="#3A2A2B" stroke="#2A2225" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="56.6" cy="28.4" rx="2.1" ry=".9" fill="#7A6566"/><path d="M60 36.5V38.8M60 38.8Q56.6 42.6 53.4 39.6M60 38.8Q63.4 42.6 66.6 39.6" fill="none" stroke="#2A2225" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M103 66H105.5A3 3 0 0 1 108.5 69V85A3 3 0 0 1 105.5 88H103A3 3 0 0 1 100 85V69A3 3 0 0 1 103 66Z" fill="#D9DCE3" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 47H88A14 14 0 0 1 102 61V93A14 14 0 0 1 88 107H30A14 14 0 0 1 16 93V61A14 14 0 0 1 30 47Z" fill="#A9DB78" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M31.5 51H86.5A10.5 10.5 0 0 1 97 61.5V92.5A10.5 10.5 0 0 1 86.5 103H31.5A10.5 10.5 0 0 1 21 92.5V61.5A10.5 10.5 0 0 1 31.5 51Z" fill="#FFFDF6" stroke="#2A2225" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(-53.00 -84.93) scale(1.867)"><path d="M0 4.9C-7.6 -.4 -6.6 -6 -3.2 -6C-1.4 -6 0 -4.8 0 -3.4C0 -4.8 1.4 -6 3.2 -6C6.6 -6 7.6 -.4 0 4.9Z" transform="translate(52.5 81)" fill="#F0566A" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><path d="M49.1 78.4q.5 -1.9 2.3 -2.3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><path d="M0 4.9C-7.6 -.4 -6.6 -6 -3.2 -6C-1.4 -6 0 -4.8 0 -3.4C0 -4.8 1.4 -6 3.2 -6C6.6 -6 7.6 -.4 0 4.9Z" transform="translate(67.5 81)" fill="#F0566A" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><path d="M64.1 78.4q.5 -1.9 2.3 -2.3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><path d="M0 4.9C-7.6 -.4 -6.6 -6 -3.2 -6C-1.4 -6 0 -4.8 0 -3.4C0 -4.8 1.4 -6 3.2 -6C6.6 -6 7.6 -.4 0 4.9Z" transform="translate(52.5 93.5)" fill="#F0566A" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><path d="M49.1 90.9q.5 -1.9 2.3 -2.3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><path d="M0 4.9C-7.6 -.4 -6.6 -6 -3.2 -6C-1.4 -6 0 -4.8 0 -3.4C0 -4.8 1.4 -6 3.2 -6C6.6 -6 7.6 -.4 0 4.9Z" transform="translate(67.5 93.5)" fill="#F0566A" stroke="#2A2225" stroke-width="2" stroke-linejoin="round"/><path d="M64.1 90.9q.5 -1.9 2.3 -2.3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/></g><ellipse cx="31" cy="47.5" rx="8.6" ry="5.6" fill="#94643F" stroke="#2A2225" stroke-width="2"/><path d="M28 46.4V49.6M31.4 46V50" fill="none" stroke="rgba(42,34,37,.5)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="89" cy="47.5" rx="8.6" ry="5.6" fill="#94643F" stroke="#2A2225" stroke-width="2"/><path d="M86.4 46V50M89.8 46.4V49.6" fill="none" stroke="rgba(42,34,37,.5)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><!--/ART:balanced--></div>
+<p><strong>どのくせも目立たず、ほどよく充電しているタイプ</strong>です。その日の都合に合わせて、無理なく充電しているようです。</p>
+<p class="note">アプリでは、バランス派のでんちくんの電池に、ハートが四つ並びます。「ほどほどが、いちばんです」</p>
+</article>
+
+<button id="share" class="sub-button" type="button">結果を友だちに見せる</button>
+<p id="share-status" class="note" role="status"></p>
+<textarea id="share-text" aria-label="友だちに見せる文" readonly hidden></textarea>
+<p class="note">このボタンを押したときだけ、結果の文とこのページのリンクを、ご自分で選んだアプリに渡します（渡せないときは、文をコピーします）。</p>
+
+<h2 id="pair-title">友だちは、どのタイプですか</h2>
+<p>選ぶと、2 人の相性が出ます。</p>
+<div id="pair" class="pair" role="group" aria-labelledby="pair-title"></div>
+<p id="pair-text" role="status"></p>
+</section>
+
+<section id="store">
+<h2>実際の充電で、キャラクターの性格が決まります</h2>
+<p>iPhone のアプリ「でんぐせ」では、充電の記録から、キャラクターの性格が決まります（3 日分の記録がそろってから）。性格によって、見た目とせりふが変わります。</p>
+<a id="store-link" class="store-button" href="https://apps.apple.com/jp/app/id6824164964?pt=128735232&amp;ct=shindan&amp;mt=8">App Store で無料ダウンロード</a>
+<p class="note">対応：iPhone（iOS 17.0 以降）／日本語のみ。この診断の結果は、アプリには引き継がれません。</p>
+</section>
+
+<section id="end" hidden>
+<p class="note">これは遊びの診断です。電池の劣化を調べるものではありません。</p>
+<p class="again"><button id="retry" class="sub-button" type="button">もう一度やり直す</button></p>
+</section>
+
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="このサイトのページ">
+<ul role="list">
+<li><a href="./">でんぐせについて</a></li>
+<li><a href="privacy.html">プライバシーポリシー</a></li>
+<li><a href="support.html">サポート</a></li>
+<li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* 同じ点のときは、この順で先のものにする（アプリの性格の決め方と同じ順） */
+  var ORDER = ['hoard', 'edge', 'nibble'];
+  var ALL = ['hoard', 'edge', 'nibble', 'balanced'];
+  var NAMES = { hoard: 'ためこみ派', edge: 'ギリギリ派', nibble: 'こまめ派', balanced: 'バランス派' };
+  var MIN_SCORE = 4;   /* この点に届くくせが無ければ、バランス派 */
+  var PAGE_URL = 'https://hitorino-hito.github.io/denguse/shindan.html';
+
+  /* 選択肢：[文, くせ（無いときは空）, 点] */
+  var QUESTIONS = [
+    { q: '充電を始めるのは、残量がどのくらいのときが多いですか。', a: [
+      ['まだ 90% あっても、つなげるときはつなぐ', 'hoard', 2],
+      ['20% を切ってから', 'edge', 2],
+      ['半分くらい残っているうちに', 'nibble', 2],
+      ['日によって違う', '', 0]] },
+    { q: '充電器から外すのは、どんなときが多いですか。', a: [
+      ['満タンの手前で「もう十分」と思ったとき', 'nibble', 2],
+      ['満タンになっても、しばらくつないだまま', 'hoard', 2],
+      ['とくに決まっていない', '', 0],
+      ['出かける時間が来て、少ししか増えていないまま外す', 'edge', 2]] },
+    { q: '残量が 10% になりました。どうしますか。', a: [
+      ['「まだ使える」と、そのまま使う', 'edge', 2],
+      ['気づいたときに、充電器を探す', '', 0],
+      ['10% になる前に、少し足しているので、あまり起きない', 'nibble', 2],
+      ['いつも満タンの近くなので、10% はほとんど見たことがない', 'hoard', 2]] },
+    { q: 'ふだんの 1 日の充電は、どれに近いですか。', a: [
+      ['1 回つないだら、長い時間そのまま', 'hoard', 2],
+      ['短い時間の充電を、2 回以上', 'nibble', 2],
+      ['減りきるまでつながないので、1 日 1 回より少ない', 'edge', 2],
+      ['日によって違う', '', 0]] },
+    { q: '夜、寝るときのスマートフォンは、どうしていますか。', a: [
+      ['残量を見ないで、そのまま寝る', 'edge', 1],
+      ['朝まで充電器につないでおく', 'hoard', 1],
+      ['寝る前に充電を済ませて、外しておく', 'nibble', 1],
+      ['日によって違う', '', 0]] },
+    { q: '冷蔵庫の中は、どれに近いですか。', a: [
+      ['使った分だけ、少しずつ買い足す', 'nibble', 1],
+      ['とくに決まっていない', '', 0],
+      ['空に近くなってから、買いに行く', 'edge', 1],
+      ['いつも食べ物でいっぱい', 'hoard', 1]] }
+  ];
+
+  var SHARE = {
+    hoard: '充電のくせの診断で「ためこみ派」でした。満タンでないと落ち着かないタイプだそうです。あなたはどのタイプですか？ #でんぐせ',
+    edge: '充電のくせの診断で「ギリギリ派」でした。「まだ使える」と思いがちなタイプだそうです。あなたはどのタイプですか？ #でんぐせ',
+    nibble: '充電のくせの診断で「こまめ派」でした。少しずつ充電するタイプだそうです。あなたはどのタイプですか？ #でんぐせ',
+    balanced: '充電のくせの診断で「バランス派」でした。ほどよく充電しているタイプだそうです。あなたはどのタイプですか？ #でんぐせ'
+  };
+
+  /* 2 人の組み合わせ。名前は ALL の並びの順でつなぐ */
+  var PAIRS = {
+    'hoard+hoard': '満タンが落ち着く 2 人です。残量で困ることは少なそうですが、コンセントの取り合いにはご注意ください。',
+    'hoard+edge': '片方が困ったとき、もう片方の残量はたっぷりです。助ける側は、だいたい決まっていそうです。',
+    'hoard+nibble': 'どちらも早めにつなぐ 2 人です。満タンまで待つか、手前で外すかで、意見が分かれます。',
+    'hoard+balanced': '「まだつないでおくの？」と聞かれても、気にしない 2 人です。おたがいのやり方で、のんびり過ごせそうです。',
+    'edge+edge': '2 人そろって残りわずか、という日がありそうです。待ち合わせの場所と時間は、先に決めておきましょう。',
+    'edge+nibble': '「もう充電するの？」「まだ充電しないの？」と、おたがいに驚く 2 人です。',
+    'edge+balanced': 'あわてる人と、落ち着いている人の組み合わせです。出かける前のひと声が、役に立ちそうです。',
+    'nibble+nibble': '少しずつ足すのが得意な 2 人です。カフェでは、コンセントのある席を一緒に探していそうです。',
+    'nibble+balanced': 'どちらも、あわてることが少なそうな 2 人です。充電の話で、けんかになることはなさそうです。',
+    'balanced+balanced': 'ほどよい 2 人です。充電の話は、すぐに終わってしまうかもしれません。'
+  };
+
+  function judge(answers) {
+    var score = { hoard: 0, edge: 0, nibble: 0 };
+    QUESTIONS.forEach(function (item, i) {
+      var c = item.a[answers[i]];
+      if (c && c[1]) score[c[1]] += c[2];
+    });
+    var best = 'balanced', top = MIN_SCORE - 1;
+    ORDER.forEach(function (t) {
+      if (score[t] > top) { top = score[t]; best = t; }
+    });
+    return best;
+  }
+
+  function pairText(a, b) {
+    var x = ALL.indexOf(a), y = ALL.indexOf(b);
+    return PAIRS[ALL[Math.min(x, y)] + '+' + ALL[Math.max(x, y)]];
+  }
+
+  function el(id) { return document.getElementById(id); }
+  function show(id, on) { el(id).hidden = !on; }
+
+  var answers = [], now = 0, shownAt = 0, type = '';
+
+  function moveTo(target) {
+    window.scrollTo(0, 0);
+    target.focus({ preventScroll: true });
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function choiceButton(text, pressed, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice';
+    b.textContent = text;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function showQuestion(n) {
+    now = n;
+    shownAt = Date.now();
+    var item = QUESTIONS[n], box = el('choices');
+    el('q-count').textContent = QUESTIONS.length + ' 問中 ' + (n + 1) + ' 問目';
+    el('q-bar').style.width = ((n + 1) / QUESTIONS.length * 100) + '%';
+    el('q-title').textContent = item.q;
+    clear(box);
+    item.a.forEach(function (c, i) {
+      box.appendChild(choiceButton(c[0], answers[n] === i, function () { choose(i); }));
+    });
+    show('back', n > 0);
+    show('intro', false);
+    show('result', false);
+    show('store', false);
+    show('end', false);
+    show('quiz', true);
+    moveTo(el('q-title'));
+  }
+
+  function choose(i) {
+    if (Date.now() - shownAt < 250) return;   /* 続けて 2 回押したときに、次の質問まで答えてしまうのを防ぐ */
+    answers[now] = i;
+    if (now + 1 < QUESTIONS.length) showQuestion(now + 1);
+    else showResult(judge(answers));
+  }
+
+  function showResult(t) {
+    type = t;
+    ALL.forEach(function (k) { show('type-' + k, k === t); });
+    el('share-status').textContent = '';
+    show('share-text', false);
+    showPairs('');
+    show('quiz', false);
+    show('result', true);
+    show('store', true);
+    show('end', true);
+    moveTo(el('type-' + t).querySelector('h2'));
+  }
+
+  function showPairs(friend) {
+    var box = el('pair');
+    if (!box.firstChild) {
+      ALL.forEach(function (k) {
+        box.appendChild(choiceButton(NAMES[k], false, function () { showPairs(k); }));
+      });
+    }
+    ALL.forEach(function (k, i) {
+      box.children[i].setAttribute('aria-pressed', k === friend ? 'true' : 'false');
+    });
+    el('pair-text').textContent = friend
+      ? 'あなた（' + NAMES[type] + '）と友だち（' + NAMES[friend] + '）：' + pairText(type, friend)
+      : '';
+  }
+
+  function showCopyBox(text) {
+    var box = el('share-text');
+    box.value = text;
+    show('share-text', true);
+    el('share-status').textContent = '次の文を選んで、コピーしてください。';
+    box.focus();
+    box.select();
+  }
+
+  function share() {
+    var text = SHARE[type], whole = text + '\n' + PAGE_URL;
+    if (navigator.share) {
+      navigator.share({ text: text, url: PAGE_URL }).catch(function (e) {
+        if (!e || e.name !== 'AbortError') showCopyBox(whole);   /* 自分で閉じたときは、何もしない */
+      });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(whole).then(function () {
+        el('share-status').textContent = '結果の文とリンクをコピーしました。';
+      }, function () { showCopyBox(whole); });
+    } else {
+      showCopyBox(whole);
+    }
+  }
+
+  function begin() { answers = []; showQuestion(0); }
+
+  el('start').addEventListener('click', begin);
+  el('retry').addEventListener('click', begin);
+  el('back').addEventListener('click', function () { if (now > 0) showQuestion(now - 1); });
+  el('share').addEventListener('click', share);
+
+  window.SHINDAN = { questions: QUESTIONS, judge: judge };   /* tools/build_and_check.py の点検で使う */
+
+  show('store', false);
+  show('nojs', false);
+  show('start', true);
+})();
+</script>
+</body>
+</html>
