@@ -20,75 +20,223 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <style>
-.hero { text-align: center; }
-.hero h1 { margin-bottom: 0.75rem; }
-.hero .lead {
-  text-align: start;
-  word-break: auto-phrase;
-  text-wrap: pretty;
+/* 紹介ページだけの見た目。色・水玉・太い線は、紹介画像（img/01〜07）とアプリの画面からとった */
+:root {
+  --line-ink: #2A2225;
+  --mark: #8E1F1A;
+  --band-green: #E6F1E0;
+  --band-cream: #F5EEDC;
+  --band-blue: #E3EEF0;
+  --band-dot: rgb(42 34 37 / 0.07);
+  --band-edge: #2A2225;
+  --band-link: #22602E;
 }
-.cta { text-align: center; margin: 2.5rem 0 0; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --line-ink: #EEEAE8;
+    --mark: #FFD84A;
+    --band-green: #202B20;
+    --band-cream: #2E271A;
+    --band-blue: #1B2930;
+    --band-dot: rgb(255 255 255 / 0.05);
+    --band-edge: #5A4E53;
+    --band-link: #7CC98A;
+  }
+  /* 絵の線は濃い色のため、暗い地では白いふちを付ける */
+  img[src*="cast/"] { filter: drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF); }
+}
+main { padding: 0; }
+.wrap { max-width: 68rem; }
+section { padding: 1.75rem 0 2rem; }
+section.facts { padding-top: 0; }
+h1 { font-size: 2.125rem; line-height: 1.3; font-weight: 800; margin: 0 0 1rem; letter-spacing: 0; }
+h2 { font-size: 1.75rem; line-height: 1.35; font-weight: 800; margin: 0 0 0.5rem; }
+h3 { font-size: 1.1875rem; line-height: 1.4; font-weight: 800; margin: 0; }
+h1 em, h2 em { font-style: normal; color: var(--mark); }
+p { margin: 0 0 1rem; line-height: 1.7; text-wrap: pretty; }
+.text, .sub { word-break: auto-phrase; }
+.text { max-width: 44rem; }
+.sub { font-size: 1rem; }
+.nb { white-space: nowrap; }
+figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+main ul, main ol { list-style: none; margin: 0; padding: 0; }
+
+/* 水玉の地。紹介画像と同じ色と間隔 */
+.band {
+  background-color: var(--band-green);
+  background-image: radial-gradient(circle, var(--band-dot) 2px, transparent 2.5px);
+  background-size: 1.375rem 1.375rem;
+  border-block: 3px solid var(--band-edge);
+}
+.band.cream { background-color: var(--band-cream); }
+.band.blue { background-color: var(--band-blue); }
+.band a:not(.store-button) { color: var(--band-link); }
+
+.name { font-weight: 800; margin: 0 0 0.5rem; }
 .store-button {
   display: inline-block;
-  margin: 0.75rem 0 0.5rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
+  padding: 0.7rem clamp(0.875rem, 5vw, 1.5rem);
+  border: 3px solid var(--line-ink);
+  border-radius: 0.875rem;
+  box-shadow: 0 4px 0 var(--line-ink);
   background: var(--accent);
   color: var(--accent-ink);
-  font-weight: 700;
+  font-weight: 800;
+  line-height: 1.5;
   text-decoration: none;
 }
 .store-button:hover { background: var(--accent-hover); }
-.store-button:active { filter: brightness(0.9); }
-.store-button:focus-visible { border-radius: 999px; outline-offset: 3px; }
-.note { color: var(--muted); font-size: 0.9375rem; margin: 0; }
-.gallery {
+.store-button:active { transform: translateY(4px); box-shadow: none; }
+.store-button:focus-visible { border-radius: 0.875rem; outline-offset: 5px; }
+.terms-line { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; margin: 1.125rem 0 0; }
+.hero-shot { margin-top: 1rem; }
+.hero-shot figcaption { margin-top: 0.375rem; color: var(--muted); font-size: 0.9375rem; }
+.hero-shot img { width: 100%; border: 3px solid var(--band-edge); border-radius: 1.25rem; }
+
+/* せりふ。アプリの吹き出しと同じ、太い線の白い枠 */
+.say {
+  position: relative;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  border: 2.5px solid #2A2225;
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  color: #2A2225;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.say::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: solid #2A2225;
+  border-width: 0 2.5px 2.5px 0;
+  background: #FFFFFF;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* 残量と表情 */
+.moods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+main .moods { margin-top: 1rem; }
+.moods li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; text-align: center; }
+.moods .say { display: grid; align-content: center; margin: 0 0 0.625rem; }
+.moods img { width: 7.5rem; margin: 0 auto; }
+.moods .when { margin: 0.25rem 0 0; font-weight: 800; }
+
+/* 3 体 */
+.cast { display: grid; gap: 0.5rem; }
+main .cast { margin: 0.75rem 0 1rem; }
+.cast li { display: grid; grid-template-columns: 7rem 1fr; gap: 0.875rem; align-items: center; }
+.cast p { margin: 0.125rem 0 0; font-size: 1rem; }
+
+/* 性格 */
+.types { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+main .types { margin: 1.25rem 0; }
+.types p { margin: 0 0 0.5rem; font-size: 1rem; }
+.types .say { width: fit-content; margin: 0 0 0.5rem; font-size: 0.9375rem; }
+.types .say::after { left: 2.75rem; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; }
+
+/* 進化。左が使い始め、右がくせごとの分かれ方 */
+.grow { margin: 1rem 0; }
+.grow li { min-width: 0; text-align: center; }
+.grow .at { display: block; font-size: 0.9375rem; font-weight: 800; }
+.start, .heads, .path { display: grid; grid-template-columns: 5.125rem repeat(3, minmax(0, 1fr)); gap: 0 0.25rem; align-items: center; }
+.heads { margin-top: 0.75rem; font-size: 0.9375rem; font-weight: 800; text-align: center; }
+.path { border-top: 2px solid var(--line); padding: 0.375rem 0; }
+.start .same { margin: 1.5rem 0 0; font-weight: 800; font-size: 1rem; line-height: 1.4; white-space: nowrap; }
+.start ol, .path ol { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; }
+.path h3 { font-size: 1rem; white-space: nowrap; }
+.path h3 span { display: block; }
+
+.heads .unit { text-align: left; white-space: nowrap; }
+
+/* 画面 */
+.swipe { margin: 0; font-size: 1rem; }
+.screens {
   display: flex;
-  gap: 0.75rem;
-  margin: 1.75rem -1.25rem 0;
-  padding: 0.25rem 1.25rem 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  list-style: none;
-}
-.gallery:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 4px; } /* 狭い幅では端まで広がるため、枠を内側に描く */
-.gallery li { flex: 0 0 auto; scroll-snap-align: center; }
-.gallery img {
-  display: block;
-  width: 11.5rem;
-  height: auto;
-  border-radius: 1rem;
-}
-.scroll-hint { color: var(--muted); font-size: 0.875rem; text-align: center; margin: 0.25rem 0 0; }
-/* 広い画面では、本文の列から出して 7 枚を 4 枚と 3 枚の 2 段に並べる（横のスクロールを無くす。2 段目は中央にそろう） */
-@media (min-width: 48rem) {
-  .gallery {
-    flex-wrap: wrap;
-    justify-content: center;
-    overflow: visible;
-    width: min(46rem, 100vw - 2.5rem);
-    margin: 2rem 0 0;
-    padding: 0;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .gallery img { width: 10.5rem; }
-  .scroll-hint { display: none; }
-}
-.characters { list-style: none; margin: 0; padding: 0; }
-.characters li {
-  display: flex;
-  align-items: center;
   gap: 1rem;
-  padding: 0.75rem 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 1.25rem;
 }
-.characters li + li { border-top: 2px solid var(--line); }
-/* 絵は黒い線画の透過 PNG のため、ダークモードでも明るい台に載せて輪郭を見せる */
-.characters img { flex: 0 0 auto; width: 5.5rem; height: 5.5rem; padding: 0.35rem; border-radius: 1rem; background: #F7F8F4; }
-.characters p { margin: 0; }
-.features { margin: 0; padding-left: 1.25rem; }
-.features li + li { margin-top: 0.5rem; }
+main .screens { margin: 0.75rem -1.25rem 0; padding: 0 1.25rem 0.75rem; }
+.screens:focus-visible { outline: 3px solid var(--band-link); outline-offset: -3px; }
+.screens li { flex: 0 0 16rem; scroll-snap-align: start; }
+.screens img { width: 100%; border-radius: 1.25rem; }
+.screens p { margin: 0.625rem 0 0; font-size: 1rem; line-height: 1.6; }
+
+/* スタンプと季節 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.375rem; max-width: 24rem; text-align: center; }
+main .week { margin: 1rem 0; }
+.week svg { display: block; width: 100%; height: auto; }
+.week span { font-size: 0.9375rem; font-weight: 700; }
+.crown { display: grid; grid-template-columns: minmax(0, 1fr) 6rem; gap: 0.75rem; align-items: center; }
+.crown p { margin: 0; }
+.seasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; font-weight: 700; font-size: 0.9375rem; }
+main .seasons { margin: 0.5rem 0 1rem; }
+
+/* 料金と記録の扱い */
+.facts .wrap::before { content: ""; display: block; border-top: 2px solid var(--line); margin-bottom: 1.75rem; }
+.facts dl { margin: 1rem 0; }
+.facts dt { font-weight: 800; }
+.facts dd { margin: 0 0 0.875rem; font-size: 1rem; line-height: 1.7; text-wrap: pretty; }
+.last img { width: 5.5rem; }
+.line-up { display: flex; align-items: flex-end; margin-bottom: 0.75rem; }
+.last h2 { margin-bottom: 1rem; }
+.last .line-up { max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) { .store-button:active { transform: none; } }
+
+@media (min-width: 52rem) {
+  section { padding: 3.5rem 0; }
+  h1 { font-size: 3rem; line-height: 1.25; }
+  h2 { font-size: 2.25rem; }
+  .hero { padding: 2.5rem 0; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; }
+  .hero-shot { margin: 0; }
+  .moods { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .moods img { width: 11rem; }
+  .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .cast li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; align-content: start; }
+  .cast img { width: 9rem; }
+  .types { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 1.75rem; }
+  .types li { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+  .types .say { display: grid; align-content: center; width: auto; text-align: center; }
+  .types .say::after { left: 50%; }
+  .trio { grid-template-columns: 1fr; justify-items: center; }
+  .trio img { width: 9.5rem; }
+  .trio img:nth-child(2) { margin-top: -2.5rem; } /* もちまるは背が低く、絵の上が空くため */
+  .grow { margin: 1.5rem 0; }
+  .start, .heads, .path { grid-template-columns: 8.5rem repeat(3, minmax(0, 1fr)); }
+  .start .same, .path h3 { font-size: 1.1875rem; }
+  .grow img { width: 10rem; margin: 0 auto; }
+  .swipe { display: none; }
+  .screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; overflow: visible; }
+  main .screens { margin: 1.5rem 0 0; padding: 0; }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
+  .facts { padding-top: 0; }
+  .facts .wrap::before { grid-column: 1 / -1; margin-bottom: 0.5rem; }
+  .facts .wrap { display: grid; grid-template-columns: 19rem 1fr; gap: 2rem; }
+  .facts dl { margin: 0 0 1rem; }
+  .facts dl div { display: grid; grid-template-columns: 11rem 1fr; }
+  .last .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .last img { width: 6rem; }
+  .line-up { order: 2; margin: 0; }
+}
+@media (min-width: 66rem) {
+  .cast li { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.875rem; align-content: center; }
+  .cast img { width: auto; }
+  .last img { width: 8.5rem; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -109,87 +257,120 @@
 <body>
 <header class="site-header"><div class="wrap"><a class="brand" href="./">でんぐせ</a></div></header>
 <main>
-<div class="wrap">
 <section class="hero">
-<h1>性格が変わる、バッテリーウィジェット</h1>
-<p class="lead">でんぐせ（電池＋くせ。旧名 ChargeFace）は、iPhone の電池の残量と充電の状態に合わせて、キャラクターの表情が変わるアプリです。残量が減るとしょんぼり、充電するとごきげん。充電のしかたのくせで、キャラクターの性格と見た目も変わります。ウィジェットをホーム画面やロック画面に置けば、充電のし忘れに気づけます。ウィジェットは、残量の数字の代わりに、残量の目安とキャラクターのひとことを出します。</p>
+<div class="wrap">
+<div>
+<p class="name">iPhone のバッテリーウィジェット</p>
+<h1>充電のくせで<br>キャラクターの<br><em>性格が変わる</em></h1>
+<p class="text">残量が減るとしょんぼり、充電すると<span class="nb">ごきげん。</span>ホーム画面とロック画面に置けば、<span class="nb">充電のし忘れに</span>も気づけます。</p>
 <a class="store-button" href="https://apps.apple.com/jp/app/id6824164964">App Store で無料ダウンロード</a>
-<p class="note">対応：iPhone（iOS 17.0 以降）／日本語のみ</p>
+<p class="terms-line">iOS 17.0 以降・日本語のみ・登録不要<br>任意の課金と、ボタンを押すと流れる広告あり</p>
+</div>
+<figure class="hero-shot"><picture><source media="(min-width: 52rem)" srcset="img/home-both.webp" width="1080" height="1080"><img src="img/home-medium.webp" width="1050" height="541" alt="ホーム画面に置いたウィジェット。でんちくんの絵と、残量の目安「たっぷり」、「異常なし。ただ、満充電でないと少し不安です。」のせりふ"></picture><figcaption>満充電のまま長くつなぐ人の画面の例</figcaption></figure>
+</div>
 </section>
 
-<ul class="gallery" role="list" tabindex="0" aria-label="アプリの画面（7 枚）">
-<li><img src="img/01-home.jpg" width="540" height="1174" alt="ホーム画面で電池の顔がわかる。ウィジェットに置くだけ。でんちくんの小・中の 2 種類のウィジェットを置いたホーム画面" loading="lazy"></li>
-<li><img src="img/02-notify.jpg" width="540" height="1174" alt="充電し忘れをお知らせ。寝る前に、キャラクターがひと声。題が「15:15までに充電（残り180分）」の、コンセねこの通知" loading="lazy"></li>
-<li><img src="img/03-talk.jpg" width="540" height="1174" alt="つつくとおしゃべり。つなげば、充電にも大よろこび。つつかれたでんちくんと、充電中のもちまるのメイン画面" loading="lazy"></li>
-<li><img src="img/04-evolve.jpg" width="540" height="1174" alt="充電するほど育って変わる。くせによって、姿が分かれる。最後の姿に進化したもちまるのメイン画面" loading="lazy"></li>
-<li><img src="img/05-book.jpg" width="540" height="1174" alt="出会った姿を図鑑に集める。季節の姿や、まだ見ぬ姿も。でんちくんの図鑑の画面" loading="lazy"></li>
-<li><img src="img/06-lock.jpg" width="540" height="1174" alt="ロック画面にも置ける。時刻の上・丸型・長方形の 3 種類。スタンバイにも対応" loading="lazy"></li>
-<li><img src="img/07-choose.jpg" width="540" height="1174" alt="3 体から相棒を選べる。育てたら、次の子も迎えられる。初回起動のキャラクター選びの画面" loading="lazy"></li>
+<section class="band">
+<div class="wrap">
+<h2>残量と充電で<em>表情が変わる</em></h2>
+<ul class="moods" role="list">
+<li><p class="say">充電を確認しました。</p><img src="img/cast/state-charging.webp" width="378" height="378" alt="目を輝かせ、片手を上げたでんちくん。電池は緑"><p class="when">充電中</p></li>
+<li><p class="say">異常なし。本日も稼働中です。</p><img src="img/cast/state-high.webp" width="378" height="378" alt="落ち着いた顔のでんちくん。電池は青で、4 つとも残っている"><p class="when">残量 50% 以上</p></li>
+<li><p class="say">少し眠いですが、勤務は続けます。</p><img src="img/cast/state-mid.webp" width="378" height="378" alt="眠そうなでんちくん。電池は黄色で、残り 2 つ"><p class="when">残量 20〜49%</p></li>
+<li><p class="say">た、ただちに充電を……</p><img src="img/cast/state-low.webp" width="378" height="378" alt="色が抜けて、魂が出かかったでんちくん。電池は赤で、残り 1 つ"><p class="when">残量 20% 未満</p></li>
 </ul>
-<p class="scroll-hint" aria-hidden="true">横にスワイプすると、ほかの画面も見られます</p>
-
-<h2>充電のくせで、性格が変わる</h2>
-<p>アプリとウィジェットが記録した充電のようすから、キャラクターの性格が決まります。性格は、キャラクターの見た目と、せりふやひとことの口調に表れます。</p>
-<ul class="features">
-<li><strong>ためこみ派</strong>：満充電のまま、充電器につないでおく時間が長いタイプ。</li>
-<li><strong>ギリギリ派</strong>：残量が少なくなるまで使ってから、充電することが多いタイプ。</li>
-<li><strong>こまめ派</strong>：残量が中くらいのうちに充電し、満充電の手前で外すことが多いタイプ。</li>
-<li><strong>バランス派</strong>：どのくせも目立たず、ほどよく充電しているタイプ。</li>
-</ul>
-<p>性格は、3 日分の記録がそろうと決まります（それまでは、性格による見た目の変化はありません）。見た目の変わり方は、キャラクターと性格の組み合わせごとに決まっています。たとえば、ためこみ派のでんちくんは、かかえた電池の表示面に金貨を積み、ギリギリ派のもちまるは、座布団が火にかけたフライパンに変わります。</p>
-<p><a href="shindan.html">6 つの質問で、自分の充電のくせを調べる</a>（1 分ほどの遊びの診断です）</p>
-
-<h2>充電を重ねると、進化する</h2>
-<p>キャラクターは、ちびの姿から始まり、充電の回数を重ねるたびに姿が変わります。充電 10 回ほどでいつもの姿になり、50 回・200 回・500 回で進化します。50 回と 200 回の進化では、それまでの充電のくせ（ためこみ派・こまめ・バランス派・ギリギリ派）によって、姿が分かれます。1 体につき、最後の姿は 9 通りあります。</p>
-<p>性格と見た目の変化は、充電のようすから推定した遊びです。電池の劣化を調べるものではありません（電池の状態は、設定 App の「バッテリー」で確かめられます）。</p>
-
-<h2>3 体のキャラクター</h2>
-<ul class="characters" role="list">
-<li><img src="img/denchi.png" width="240" height="240" alt=""><p><strong>でんちくん</strong>：電池を抱えた、真面目なラッコ。業務連絡の口調で残量を報告します。</p></li>
-<li><img src="img/mochi.png" width="240" height="240" alt=""><p><strong>もちまる</strong>：のんびりしたおもち。残量が減ると焼けて膨らみ、充電中は頭からコンセントの芽が出ます。</p></li>
-<li><img src="img/neko.png" width="240" height="240" alt=""><p><strong>コンセねこ</strong>：口の悪いねこ。残量が 20% を切ると、ひげが床に落ちます。</p></li>
-</ul>
-
-<p>最初に 1 体を選びます。その子を最後の姿まで育てると、次の子を迎えられます。育ち具合は子ごとに残ります。</p>
-
-<h2>図鑑</h2>
-<p>アプリやウィジェットで出会った姿が、図鑑に集まります。1 体につき 64 の姿（進化・性格・季節・ポーズ・しぐさ）があり、はじめて見た日も残ります。まだ出会っていない姿は、影だけが見えます。気に入った姿は、画像にして共有できます。新しい姿に出会うと、短い演出でお知らせします（効果音と振動は、設定でオフにできます）。</p>
-
-<h2>季節のよそおい</h2>
-<p>クリスマス（12月18日〜25日）、年末（12月26日〜31日）、お正月（1月1日〜7日）の間、3 体が季節の小物を身に着けます。ウィジェットとアプリの画面にも、季節の装飾が出ます。ひとことと、お知らせの本文にも、季節のものが加わります。期間中にアプリを開くと、季節の姿が図鑑に入ります。期間の初日と最終日の 19 時には、まだ図鑑に無い場合に、キャラクターがお知らせします（設定でオフにできます）。</p>
-
-<h2>今週のスタンプ</h2>
-<p>電池を守れた日ごとに、今週の 7 マス（月曜から日曜）に、キャラクターのスタンプがもらえます。スタンプの印は、キャラクターごとに違います（でんちくんは、いなずま。もちまるは、おもち。コンセねこは、肉球）。</p>
-<ul class="features">
-<li>残量が、設定した残量を下回ってから 180 分、充電しないと、その日はスタンプがもらえません。夜の 23 時から朝の 7 時までの時間は、180 分に含めません。</li>
-<li>スタンプがもらえなかった日も、翌日の 24 時までなら、週に 1 回だけ、あとからスタンプをもらえます。</li>
-<li>スタンプがもらえなかったことにするのは、充電の記録から確かめられたときだけです。</li>
-<li>7 マスそろうと、次の月曜に、キャラクターが 8 時間、王冠をかぶります。</li>
-<li>月曜には、7 マスが空に戻ります。</li>
-</ul>
-
-<h2>できること</h2>
-<ul class="features">
-<li>ホーム画面（小・中）、ロック画面（時刻の上・丸型・長方形）、スタンバイのウィジェットに、残量の目安（4 つの区切りと「たっぷり」「残りわずか」などのことば）と、キャラクターのひとことを出します。いつもの姿のうちは、キャラクターのポーズが時間ごとに替わります。背景の色は、時刻で変わります。季節の装飾は、残量に余裕があるときに出ます。性格による見た目の変化と進化の姿は、ウィジェットの絵にも表れます。今週のスタンプは、アプリの画面で確かめられます。残量の数字は、iPhone のステータスバーで見られます。</li>
-<li>残量の低下（知らせる残量は 5〜50% で設定）と、今週のスタンプの結果を、キャラクターの絵が付いた通知でお知らせします。題には「22:00までに充電（残り90分）」のように、充電の期限と残り時間を出します。本文は、たくさんの文面の中から、毎回ちがうものが届きます。残量が下回ったとき、30 分後、90 分後（アプリを開いていないときは、期限の 30 分前）にお知らせします。念押しのお知らせ（30 分後から）は、夜の 23 時から朝の 7 時までは届けません。猶予の間に充電したとき、スタンプがもらえなかったとき、7 マスそろったときにも、お知らせします。ショートカット App などの設定は要りません。お知らせは、iOS の仕組み上、数十分から数時間遅れることがあります。</li>
-<li>アプリの画面でキャラクターをつつくと、場面ごとに違うせりふで反応します。画面の上の 7 マスを押すと、今週のスタンプと決まりを確かめられ、もらえなかったスタンプを、あとからもらえます。ウィジェットをまだ置いていないときは、置き方を案内します。</li>
-</ul>
-
-<h2>ご利用にあたって</h2>
-<ul class="features">
-<li>無料でお使いいただけます。アカウントの登録は不要です。電池の残量と充電の記録は、端末の中だけで扱い、外部に送信しません。充電の記録は、アプリを削除すると消えます。</li>
-<li>性格と見た目の変化は、アプリとウィジェットが記録した充電のようすから推定したものです。電池の劣化の度合いを示すものではありません。</li>
-<li>キャラクターがときどき広告を見てほしいとお願いしますが、「見送る」で断れます。広告は、「広告を見る」などのボタンを押したときだけ流れる動画です。見ると、キャラクターが 8 時間、王冠をかぶります。</li>
-<li>開発を支援する、任意のアプリ内課金があります。購入しても、機能は変わりません。</li>
-<li>アプリとお知らせでは、残量を数字ではなく「20%未満」「満タン」のように表します。</li>
-<li>お知らせと同じく、ウィジェットの更新も、iOS の仕組み上、遅れることがあります（通常は 1 時間ほどで追いつきます）。アプリを開くと、すぐに最新の状態になります。</li>
-<li>低電力モードの間や、設定 App の「Appのバックグラウンド更新」がオフのときは、お知らせがほとんど届きません。当てはまるときは、アプリの設定に直し方を表示します。</li>
-<li>充電の上限（80% など）を設定しているときは、アプリの設定の「満充電とみなす残量」を同じ値に合わせると、上限に達したときに満充電の表情になります。</li>
-<li>毎回の充電の開始と満充電のお知らせは、バージョン 1.4 で、猶予の間に充電したときと、満充電のまま放置したときのお知らせに替わりました。詳しくは<a href="support.html">サポート</a>をご覧ください。</li>
-</ul>
-
-<p class="cta"><a class="store-button" href="https://apps.apple.com/jp/app/id6824164964">App Store で無料ダウンロード</a></p>
 </div>
+</section>
+
+<section class="on-page">
+<div class="wrap">
+<h2>3 体のキャラクター</h2>
+<ul class="cast" role="list">
+<li><img src="img/cast/char-denchi.webp" width="378" height="378" alt="" loading="lazy"><div><h3>でんちくん</h3><p>真面目なラッコ。業務連絡の口調で話します</p></div></li>
+<li><img src="img/cast/char-mochi.webp" width="378" height="378" alt="" loading="lazy"><div><h3>もちまる</h3><p>のんびりしたおもち。残量が減ると焼けます</p></div></li>
+<li><img src="img/cast/char-neko.webp" width="378" height="378" alt="" loading="lazy"><div><h3>コンセねこ</h3><p>口の悪いねこ。残量が少ないと、ひげが落ちます</p></div></li>
+</ul>
+<p class="sub text">最初に 1 体を選びます。最後の姿まで育てると、次の 1 体を迎えられます。</p>
+</div>
+</section>
+
+<section class="band cream">
+<div class="wrap">
+<h2>充電のくせで決まる<em>4 つの性格</em></h2>
+<p class="text">3 日分の記録がそろうと、どれかに<span class="nb">決まります。</span>見た目も、せりふの口調も変わります。</p>
+<ul class="types" role="list">
+<li><h3>ためこみ派</h3><p>満充電のまま、長くつないでおく</p><p class="say">満充電でないと、どうも落ち着きません。</p><div class="trio"><img src="img/cast/type-denchi-tamekomi.webp" width="378" height="378" alt="金貨を積んだ電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-tamekomi.webp" width="378" height="378" alt="玉に乗り、みかんをのせたもちまる" loading="lazy"><img src="img/cast/type-neko-tamekomi.webp" width="378" height="378" alt="しっぽの先がいかりになったコンセねこ" loading="lazy"></div></li>
+<li><h3>ギリギリ派</h3><p>残量が少なくなるまで使ってから充電する</p><p class="say">締め切り直前が、一番集中できます。</p><div class="trio"><img src="img/cast/type-denchi-girigiri.webp" width="378" height="378" alt="ろうそくがともる電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-girigiri.webp" width="378" height="378" alt="火にかけたフライパンに乗ったもちまる" loading="lazy"><img src="img/cast/type-neko-girigiri.webp" width="378" height="378" alt="しっぽの先が爆弾になったコンセねこ" loading="lazy"></div></li>
+<li><h3>こまめ派</h3><p>中くらいで充電し、満充電の手前で外す</p><p class="say">業務日誌は、毎日欠かさず書いています。</p><div class="trio"><img src="img/cast/type-denchi-komame.webp" width="378" height="378" alt="ストローを差した飲み物の電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-komame.webp" width="378" height="378" alt="木の枝の巣に乗ったもちまる" loading="lazy"><img src="img/cast/type-neko-komame.webp" width="378" height="378" alt="しっぽの先がじょうろになったコンセねこ" loading="lazy"></div></li>
+<li><h3>バランス派</h3><p>どのくせも目立たず、ほどよく充電する</p><p class="say">何事も、規定どおりが一番です。</p><div class="trio"><img src="img/cast/type-denchi-balance.webp" width="378" height="378" alt="ハートが 4 つ並ぶ電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-balance.webp" width="378" height="378" alt="雲に乗り、花を付けたもちまる" loading="lazy"><img src="img/cast/type-neko-balance.webp" width="378" height="378" alt="しっぽの先がチューリップになったコンセねこ" loading="lazy"></div></li>
+</ul>
+<p class="sub"><a href="shindan.html">6 つの質問で、自分の充電のくせを調べる</a><span class="nb">（1 分ほどの遊びです）</span></p>
+</div>
+</section>
+
+<section class="on-page">
+<div class="wrap">
+<h2>充電を重ねると<em>進化する</em></h2>
+<p class="text">充電 50 回と 200 回で、それまでのくせによって姿が分かれ、500 回で最後の姿になります。最後の姿は 1 体につき 9 通りあり、下はそのうちの 3 通りです。</p>
+<div class="grow">
+<div class="start"><p class="same">どの性格<br>でも同じ</p><ol role="list"><li><span class="at">使い始め</span><img src="img/cast/evo-0.webp" width="426" height="414" alt="おしゃぶりをくわえた、ちびのでんちくん" loading="lazy"></li><li><span class="at">10 回ほど</span><img src="img/cast/evo-1.webp" width="426" height="414" alt="いつもの姿のでんちくん" loading="lazy"></li></ol></div>
+<div class="paths"><div class="heads" aria-hidden="true"><span class="unit">充電の回数</span><span>50 回</span><span>200 回</span><span>500 回</span></div><div class="path"><h3><span>ためこみ派</span></h3><ol role="list"><li><img src="img/cast/evo-2-tamekomi.webp" width="426" height="414" alt="城の石垣のような台に乗ったでんちくん（50 回）" loading="lazy"></li><li><img src="img/cast/evo-3-tamekomi.webp" width="426" height="414" alt="台の横に蔵が建ったでんちくん（200 回）" loading="lazy"></li><li><img src="img/cast/evo-4-tamekomi.webp" width="426" height="414" alt="大きな蔵の屋根に顔を出したでんちくん（500 回）" loading="lazy"></li></ol></div>
+<div class="path"><h3><span>ギリギリ派</span></h3><ol role="list"><li><img src="img/cast/evo-2-girigiri.webp" width="426" height="414" alt="電池が懐中電灯になったでんちくん（50 回）" loading="lazy"></li><li><img src="img/cast/evo-3-girigiri.webp" width="426" height="414" alt="気球を持って浮かび始めたでんちくん（200 回）" loading="lazy"></li><li><img src="img/cast/evo-4-girigiri.webp" width="426" height="414" alt="気球で雲の上まで飛んだでんちくん（500 回）" loading="lazy"></li></ol></div>
+<div class="path"><h3><span>こまめ派</span><span>バランス派</span></h3><ol role="list"><li><img src="img/cast/evo-2-komame.webp" width="426" height="414" alt="海に浮かんで、電池をおなかにのせたでんちくん（50 回）" loading="lazy"></li><li><img src="img/cast/evo-3-komame.webp" width="426" height="414" alt="おなかの電池に子が乗ったでんちくん（200 回）" loading="lazy"></li><li><img src="img/cast/evo-4-komame.webp" width="426" height="414" alt="子 2 匹と一緒に海に浮かぶでんちくん（500 回）" loading="lazy"></li></ol></div></div>
+</div>
+<p class="sub text">性格と進化は遊びの機能です。電池の劣化は調べられません。</p>
+</div>
+</section>
+
+<section class="band blue">
+<div class="wrap">
+<h2>アプリと<span class="nb">ロック画面で</span>できること</h2>
+<p class="swipe">横にスワイプすると、4 枚見られます。</p>
+<ul class="screens" role="list" tabindex="0" aria-label="アプリとロック画面の 4 枚の画像">
+<li><img src="img/02-notify.jpg" width="540" height="1174" alt="題が「15:15までに充電（残り180分）」の、コンセねこの通知" loading="lazy"><p>残量が減ると、充電の期限と残り時間が届きます</p></li>
+<li><img src="img/06-lock.jpg" width="540" height="1174" alt="時刻の上・丸型・長方形のウィジェットを置いたロック画面" loading="lazy"><p>残量の目安と、キャラクターのひとことが出ます</p></li>
+<li><img src="img/03-talk.jpg" width="540" height="1174" alt="つつかれたでんちくんと、充電中のもちまるの画面" loading="lazy"><p>つつくたびに、場面ごとに違うせりふが返ってきます</p></li>
+<li><img src="img/05-book.jpg" width="540" height="1174" alt="でんちくんの図鑑の画面" loading="lazy"><p>1 体につき 64 の姿があり、画像にして共有できます</p></li>
+</ul>
+</div>
+</section>
+
+<section class="on-page">
+<div class="wrap pair">
+<div>
+<h2><span class="nb">忘れず充電した日は</span><span class="nb">スタンプ</span></h2>
+<ul class="week" role="list" aria-label="月曜から日曜までの 7 つのスタンプ"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>月</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>火</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>水</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>木</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>金</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>土</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>日</span></li></ul>
+<div class="crown"><p>残量が減っても、通知に出る期限までに充電すればもらえます。7 つそろうと王冠をかぶります。</p><img src="img/cast/crown.webp" width="378" height="378" alt="王冠をかぶったコンセねこ" loading="lazy"></div>
+</div>
+<div>
+<h2>年末年始は季節の姿</h2>
+<ul class="seasons" role="list"><li><img src="img/cast/season-xmas.webp" width="378" height="378" alt="サンタの帽子をかぶったでんちくん" loading="lazy">クリスマス</li><li><img src="img/cast/season-yearend.webp" width="378" height="378" alt="こたつに入ったもちまる" loading="lazy">年末</li><li><img src="img/cast/season-newyear.webp" width="378" height="378" alt="鏡もちをのせたコンセねこ" loading="lazy">お正月</li></ul>
+<p>期間中にアプリを開くと、季節の姿が図鑑に加わります。</p>
+</div>
+</div>
+</section>
+
+<section class="facts">
+<div class="wrap">
+<h2>料金と記録の扱い</h2>
+<div>
+<dl>
+<div><dt>料金</dt><dd>無料です。開発を支援する課金は任意で、機能は変わりません。</dd></div>
+<div><dt>広告</dt><dd>「広告を見る」などのボタンを押したときだけ流れます。</dd></div>
+<div><dt>充電の記録</dt><dd>残量と充電の記録は、端末の中だけで扱い、外部に送信しません。</dd></div>
+<div><dt>表示と通知の遅れ</dt><dd>iOS の仕組み上、ウィジェットは 1 時間ほど、通知は数十分から数時間遅れることがあります。アプリを開くと、すぐに最新になります。</dd></div>
+</dl>
+<p class="sub">通知が届かないときの直し方と細かい決まりは、<a href="support.html">サポート</a>にあります。</p>
+</div>
+</div>
+</section>
+
+<section class="band last">
+<div class="wrap">
+<div class="line-up" aria-hidden="true"><img src="img/cast/state-high.webp" width="378" height="378" alt="" loading="lazy"><img src="img/cast/char-mochi.webp" width="378" height="378" alt="" loading="lazy"><img src="img/cast/char-neko.webp" width="378" height="378" alt="" loading="lazy"></div>
+<div><h2>ウィジェットを置いて始める</h2><a class="store-button" href="https://apps.apple.com/jp/app/id6824164964">App Store で無料ダウンロード</a></div>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
