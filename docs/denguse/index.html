@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>でんぐせ - 性格が変わるバッテリーウィジェット</title>
-<meta name="description" content="でんぐせ（旧名 ChargeFace）は、iPhone の電池の残量と充電の状態でキャラクターの表情が変わり、充電のくせで性格と見た目も変わるアプリです。ホーム画面・ロック画面・スタンバイのウィジェットと、残量低下のお知らせ（iOS の仕組み上、遅れることがあります）に、今週のスタンプと、充電の期限までの残り時間を出します。無料です。">
+<meta name="description" content="でんぐせ（旧名 ChargeFace）は、iPhone の電池の残量と充電の状態でキャラクターの表情が変わり、充電のくせで性格と見た目も変わるアプリです。ホーム画面・ロック画面・スタンバイのウィジェットと、残量低下のお知らせ（キャラクターのその日の気分で、遅れたり、届かなかったりします）に、今週のスタンプと、充電の期限までの残り時間を出します。無料です。">
 <link rel="canonical" href="https://hitorino-hito.github.io/denguse/">
 <meta name="apple-itunes-app" content="app-id=6824164964">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 紹介ページだけの見た目。色・水玉・太い線は、紹介画像（img/01〜07）とアプリの画面からとった */
+/* 紹介ページだけの見た目。色・水玉・太い線は、紹介画像（img/01〜07）とアプリの画面からとった。cast/ の絵の作り方は site/PUBLISHING.txt の 10 */
 :root {
   --line-ink: #2A2225;
   --mark: #8E1F1A;
@@ -43,7 +43,7 @@
     --band-link: #7CC98A;
   }
   /* 絵の線は濃い色のため、暗い地では白いふちを付ける */
-  img[src*="cast/"] { filter: drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF); }
+  img[src*="cast/"]:not([src*="home-"]) { filter: drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF); }
 }
 main { padding: 0; }
 .wrap { max-width: 68rem; }
@@ -266,7 +266,7 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <a class="store-button" href="https://apps.apple.com/jp/app/id6824164964">App Store で無料ダウンロード</a>
 <p class="terms-line">iOS 17.0 以降・日本語のみ・登録不要<br>任意の課金と、ボタンを押すと流れる広告あり</p>
 </div>
-<figure class="hero-shot"><img src="img/home-medium.webp" width="1050" height="541" alt="ホーム画面に置いたウィジェット。でんちくんの絵と、残量の目安「たっぷり」、「異常なし。ただ、満充電でないと少し不安です。」のせりふ"><figcaption>満充電のまま長くつなぐ人の画面の例</figcaption></figure>
+<figure class="hero-shot"><img src="cast/home-medium.webp" width="1050" height="541" alt="ホーム画面に置いたウィジェット。でんちくんの絵と、残量の目安「たっぷり」、「異常なし。ただ、満充電でないと少し不安です。」のせりふ"><figcaption>満充電のまま長くつなぐ人の画面の例</figcaption></figure>
 </div>
 </section>
 
@@ -274,10 +274,10 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <div class="wrap">
 <h2>残量と充電で<em>表情が変わる</em></h2>
 <ul class="moods" role="list">
-<li><p class="say">充電を確認しました。</p><img src="img/cast/state-charging.webp" width="378" height="378" alt="目を輝かせ、片手を上げたでんちくん。電池は緑"><p class="when">充電中</p></li>
-<li><p class="say">異常なし。本日も稼働中です。</p><img src="img/cast/state-high.webp" width="378" height="378" alt="落ち着いた顔のでんちくん。電池は青で、4 つとも残っている"><p class="when">残量 50% 以上</p></li>
-<li><p class="say">少し眠いですが、勤務は続けます。</p><img src="img/cast/state-mid.webp" width="378" height="378" alt="眠そうなでんちくん。電池は黄色で、残り 2 つ"><p class="when">残量 20〜49%</p></li>
-<li><p class="say">た、ただちに充電を……</p><img src="img/cast/state-low.webp" width="378" height="378" alt="色が抜けて、魂が出かかったでんちくん。電池は赤で、残り 1 つ"><p class="when">残量 20% 未満</p></li>
+<li><p class="say">充電を確認しました。</p><img src="cast/state-charging.webp" width="378" height="378" alt="目を輝かせ、片手を上げたでんちくん。電池は緑"><p class="when">充電中</p></li>
+<li><p class="say">異常なし。本日も稼働中です。</p><img src="cast/state-high.webp" width="378" height="378" alt="落ち着いた顔のでんちくん。電池は青で、4 つとも残っている"><p class="when">残量 50% 以上</p></li>
+<li><p class="say">少し眠いですが、勤務は続けます。</p><img src="cast/state-mid.webp" width="378" height="378" alt="眠そうなでんちくん。電池は黄色で、残り 2 つ"><p class="when">残量 20〜49%</p></li>
+<li><p class="say">た、ただちに充電を……</p><img src="cast/state-low.webp" width="378" height="378" alt="色が抜けて、魂が出かかったでんちくん。電池は赤で、残り 1 つ"><p class="when">残量 20% 未満</p></li>
 </ul>
 </div>
 </section>
@@ -286,9 +286,9 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <div class="wrap">
 <h2>3 体のキャラクター</h2>
 <ul class="cast" role="list">
-<li><img src="img/cast/char-denchi.webp" width="378" height="378" alt="" loading="lazy"><div><h3>でんちくん</h3><p>真面目なラッコ。業務連絡の口調で話します</p></div></li>
-<li><img src="img/cast/char-mochi.webp" width="378" height="378" alt="" loading="lazy"><div><h3>もちまる</h3><p>のんびりしたおもち。残量が減ると焼けます</p></div></li>
-<li><img src="img/cast/char-neko.webp" width="378" height="378" alt="" loading="lazy"><div><h3>コンセねこ</h3><p>口の悪いねこ。残量が少ないと、ひげが落ちます</p></div></li>
+<li><img src="cast/char-denchi.webp" width="378" height="378" alt="" loading="lazy"><div><h3>でんちくん</h3><p>真面目なラッコ。業務連絡の口調で話します</p></div></li>
+<li><img src="cast/char-mochi.webp" width="378" height="378" alt="" loading="lazy"><div><h3>もちまる</h3><p>のんびりしたおもち。残量が減ると焼けます</p></div></li>
+<li><img src="cast/char-neko.webp" width="378" height="378" alt="" loading="lazy"><div><h3>コンセねこ</h3><p>口の悪いねこ。残量が少ないと、ひげが落ちます</p></div></li>
 </ul>
 <p class="sub text">最初に 1 体を選びます。最後の姿まで育てると、次の 1 体を迎えられます。</p>
 </div>
@@ -299,10 +299,10 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <h2>充電のくせで決まる<em>4 つの性格</em></h2>
 <p class="text">3 日分の記録がそろうと、どれかに<span class="nb">決まります。</span>見た目も、せりふの口調も変わります。</p>
 <ul class="types" role="list">
-<li><h3>ためこみ派</h3><p>満充電のまま、長くつないでおく</p><p class="say">満充電でないと、どうも落ち着きません。</p><div class="trio"><img src="img/cast/type-denchi-tamekomi.webp" width="378" height="378" alt="金貨を積んだ電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-tamekomi.webp" width="378" height="378" alt="玉に乗り、みかんをのせたもちまる" loading="lazy"><img src="img/cast/type-neko-tamekomi.webp" width="378" height="378" alt="しっぽの先がいかりになったコンセねこ" loading="lazy"></div></li>
-<li><h3>ギリギリ派</h3><p>残量が少なくなるまで使ってから充電する</p><p class="say">締め切り直前が、一番集中できます。</p><div class="trio"><img src="img/cast/type-denchi-girigiri.webp" width="378" height="378" alt="ろうそくがともる電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-girigiri.webp" width="378" height="378" alt="火にかけたフライパンに乗ったもちまる" loading="lazy"><img src="img/cast/type-neko-girigiri.webp" width="378" height="378" alt="しっぽの先が爆弾になったコンセねこ" loading="lazy"></div></li>
-<li><h3>こまめ派</h3><p>中くらいで充電し、満充電の手前で外す</p><p class="say">業務日誌は、毎日欠かさず書いています。</p><div class="trio"><img src="img/cast/type-denchi-komame.webp" width="378" height="378" alt="ストローを差した飲み物の電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-komame.webp" width="378" height="378" alt="木の枝の巣に乗ったもちまる" loading="lazy"><img src="img/cast/type-neko-komame.webp" width="378" height="378" alt="しっぽの先がじょうろになったコンセねこ" loading="lazy"></div></li>
-<li><h3>バランス派</h3><p>どのくせも目立たず、ほどよく充電する</p><p class="say">何事も、規定どおりが一番です。</p><div class="trio"><img src="img/cast/type-denchi-balance.webp" width="378" height="378" alt="ハートが 4 つ並ぶ電池を持つでんちくん" loading="lazy"><img src="img/cast/type-mochi-balance.webp" width="378" height="378" alt="雲に乗り、花を付けたもちまる" loading="lazy"><img src="img/cast/type-neko-balance.webp" width="378" height="378" alt="しっぽの先がチューリップになったコンセねこ" loading="lazy"></div></li>
+<li><h3>ためこみ派</h3><p>満充電のまま、長くつないでおく</p><p class="say">満充電でないと、どうも落ち着きません。</p><div class="trio"><img src="cast/type-denchi-tamekomi.webp" width="378" height="378" alt="金貨を積んだ電池を持つでんちくん" loading="lazy"><img src="cast/type-mochi-tamekomi.webp" width="378" height="378" alt="玉に乗り、みかんをのせたもちまる" loading="lazy"><img src="cast/type-neko-tamekomi.webp" width="378" height="378" alt="しっぽの先がいかりになったコンセねこ" loading="lazy"></div></li>
+<li><h3>ギリギリ派</h3><p>残量が少なくなるまで使ってから充電する</p><p class="say">締め切り直前が、一番集中できます。</p><div class="trio"><img src="cast/type-denchi-girigiri.webp" width="378" height="378" alt="ろうそくがともる電池を持つでんちくん" loading="lazy"><img src="cast/type-mochi-girigiri.webp" width="378" height="378" alt="火にかけたフライパンに乗ったもちまる" loading="lazy"><img src="cast/type-neko-girigiri.webp" width="378" height="378" alt="しっぽの先が爆弾になったコンセねこ" loading="lazy"></div></li>
+<li><h3>こまめ派</h3><p>中くらいで充電し、満充電の手前で外す</p><p class="say">業務日誌は、毎日欠かさず書いています。</p><div class="trio"><img src="cast/type-denchi-komame.webp" width="378" height="378" alt="ストローを差した飲み物の電池を持つでんちくん" loading="lazy"><img src="cast/type-mochi-komame.webp" width="378" height="378" alt="木の枝の巣に乗ったもちまる" loading="lazy"><img src="cast/type-neko-komame.webp" width="378" height="378" alt="しっぽの先がじょうろになったコンセねこ" loading="lazy"></div></li>
+<li><h3>バランス派</h3><p>どのくせも目立たず、ほどよく充電する</p><p class="say">何事も、規定どおりが一番です。</p><div class="trio"><img src="cast/type-denchi-balance.webp" width="378" height="378" alt="ハートが 4 つ並ぶ電池を持つでんちくん" loading="lazy"><img src="cast/type-mochi-balance.webp" width="378" height="378" alt="雲に乗り、花を付けたもちまる" loading="lazy"><img src="cast/type-neko-balance.webp" width="378" height="378" alt="しっぽの先がチューリップになったコンセねこ" loading="lazy"></div></li>
 </ul>
 <p class="sub"><a href="shindan.html">6 つの質問で、自分の充電のくせを調べる</a><span class="nb">（1 分ほどの遊びです）</span></p>
 </div>
@@ -313,10 +313,10 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <h2>充電を重ねると<em>進化する</em></h2>
 <p class="text">充電 50 回と 200 回で、それまでのくせによって姿が分かれ、500 回で最後の姿になります。最後の姿は 1 体につき 9 通りあり、下はそのうちの 3 通りです。</p>
 <div class="grow">
-<div class="start"><p class="same">どの性格<br>でも同じ</p><ol role="list"><li><span class="at">使い始め</span><img src="img/cast/evo-0.webp" width="426" height="414" alt="おしゃぶりをくわえた、ちびのでんちくん" loading="lazy"></li><li><span class="at">10 回ほど</span><img src="img/cast/evo-1.webp" width="426" height="414" alt="いつもの姿のでんちくん" loading="lazy"></li></ol></div>
-<div class="paths"><div class="heads" aria-hidden="true"><span class="unit">充電の回数</span><span>50 回</span><span>200 回</span><span>500 回</span></div><div class="path"><h3><span>ためこみ派</span></h3><ol role="list"><li><img src="img/cast/evo-2-tamekomi.webp" width="426" height="414" alt="城の石垣のような台に乗ったでんちくん（50 回）" loading="lazy"></li><li><img src="img/cast/evo-3-tamekomi.webp" width="426" height="414" alt="台の横に蔵が建ったでんちくん（200 回）" loading="lazy"></li><li><img src="img/cast/evo-4-tamekomi.webp" width="426" height="414" alt="大きな蔵の屋根に顔を出したでんちくん（500 回）" loading="lazy"></li></ol></div>
-<div class="path"><h3><span>ギリギリ派</span></h3><ol role="list"><li><img src="img/cast/evo-2-girigiri.webp" width="426" height="414" alt="電池が懐中電灯になったでんちくん（50 回）" loading="lazy"></li><li><img src="img/cast/evo-3-girigiri.webp" width="426" height="414" alt="気球を持って浮かび始めたでんちくん（200 回）" loading="lazy"></li><li><img src="img/cast/evo-4-girigiri.webp" width="426" height="414" alt="気球で雲の上まで飛んだでんちくん（500 回）" loading="lazy"></li></ol></div>
-<div class="path"><h3><span>こまめ派</span><span>バランス派</span></h3><ol role="list"><li><img src="img/cast/evo-2-komame.webp" width="426" height="414" alt="海に浮かんで、電池をおなかにのせたでんちくん（50 回）" loading="lazy"></li><li><img src="img/cast/evo-3-komame.webp" width="426" height="414" alt="おなかの電池に子が乗ったでんちくん（200 回）" loading="lazy"></li><li><img src="img/cast/evo-4-komame.webp" width="426" height="414" alt="子 2 匹と一緒に海に浮かぶでんちくん（500 回）" loading="lazy"></li></ol></div></div>
+<div class="start"><p class="same">どの性格<br>でも同じ</p><ol role="list"><li><span class="at">使い始め</span><img src="cast/evo-0.webp" width="426" height="414" alt="おしゃぶりをくわえた、ちびのでんちくん" loading="lazy"></li><li><span class="at">10 回ほど</span><img src="cast/evo-1.webp" width="426" height="414" alt="いつもの姿のでんちくん" loading="lazy"></li></ol></div>
+<div class="paths"><div class="heads" aria-hidden="true"><span class="unit">充電の回数</span><span>50 回</span><span>200 回</span><span>500 回</span></div><div class="path"><h3><span>ためこみ派</span></h3><ol role="list"><li><img src="cast/evo-2-tamekomi.webp" width="426" height="414" alt="城の石垣のような台に乗ったでんちくん（50 回）" loading="lazy"></li><li><img src="cast/evo-3-tamekomi.webp" width="426" height="414" alt="台の横に蔵が建ったでんちくん（200 回）" loading="lazy"></li><li><img src="cast/evo-4-tamekomi.webp" width="426" height="414" alt="大きな蔵の屋根に顔を出したでんちくん（500 回）" loading="lazy"></li></ol></div>
+<div class="path"><h3><span>ギリギリ派</span></h3><ol role="list"><li><img src="cast/evo-2-girigiri.webp" width="426" height="414" alt="電池が懐中電灯になったでんちくん（50 回）" loading="lazy"></li><li><img src="cast/evo-3-girigiri.webp" width="426" height="414" alt="気球を持って浮かび始めたでんちくん（200 回）" loading="lazy"></li><li><img src="cast/evo-4-girigiri.webp" width="426" height="414" alt="気球で雲の上まで飛んだでんちくん（500 回）" loading="lazy"></li></ol></div>
+<div class="path"><h3><span>こまめ派</span><span>バランス派</span></h3><ol role="list"><li><img src="cast/evo-2-komame.webp" width="426" height="414" alt="海に浮かんで、電池をおなかにのせたでんちくん（50 回）" loading="lazy"></li><li><img src="cast/evo-3-komame.webp" width="426" height="414" alt="おなかの電池に子が乗ったでんちくん（200 回）" loading="lazy"></li><li><img src="cast/evo-4-komame.webp" width="426" height="414" alt="子 2 匹と一緒に海に浮かぶでんちくん（500 回）" loading="lazy"></li></ol></div></div>
 </div>
 <p class="sub text">性格と進化は遊びの機能です。電池の劣化は調べられません。</p>
 </div>
@@ -327,7 +327,7 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <h2>アプリと<span class="nb">ロック画面で</span>できること</h2>
 <p class="swipe">横にスワイプすると、4 枚見られます。</p>
 <ul class="screens" role="list" tabindex="0" aria-label="アプリとロック画面の 4 枚の画像">
-<li><img src="img/02-notify.jpg" width="540" height="1174" alt="題が「15:15までに充電（残り180分）」の、コンセねこの通知" loading="lazy"><p>残量が減ると、充電の期限と残り時間が届きます</p></li>
+<li><img src="img/02-notify.jpg" width="540" height="1174" alt="題が「15:15までに充電（残り180分）」の、コンセねこの通知" loading="lazy"><p>残量が減ると、充電の期限と残り時間をお知らせします</p></li>
 <li><img src="img/06-lock.jpg" width="540" height="1174" alt="時刻の上・丸型・長方形のウィジェットを置いたロック画面" loading="lazy"><p>残量の目安と、キャラクターのひとことが出ます</p></li>
 <li><img src="img/03-talk.jpg" width="540" height="1174" alt="つつかれたでんちくんと、充電中のもちまるの画面" loading="lazy"><p>つつくたびに、場面ごとに違うせりふが返ってきます</p></li>
 <li><img src="img/05-book.jpg" width="540" height="1174" alt="でんちくんの図鑑の画面" loading="lazy"><p>1 体につき 64 の姿があり、画像にして共有できます</p></li>
@@ -340,11 +340,11 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <div>
 <h2><span class="nb">忘れず充電した日は</span><span class="nb">スタンプ</span></h2>
 <ul class="week" role="list" aria-label="月曜から日曜までの 7 つのスタンプ"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>月</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>火</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>水</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>木</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>金</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>土</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#287A45"/><g fill="#FFF"><path d="M10 9.5C12.7 9.5 14.8 12 14.8 14.1C14.8 15.8 13.4 16.6 12.1 16.3C11.3 16.1 10.8 15.8 10 15.8C9.2 15.8 8.7 16.1 7.9 16.3C6.6 16.6 5.2 15.8 5.2 14.1C5.2 12 7.3 9.5 10 9.5Z"/><ellipse cx="4.7" cy="9.3" rx="1.5" ry="1.8"/><ellipse cx="7.9" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="12.1" cy="5.9" rx="1.6" ry="1.95"/><ellipse cx="15.3" cy="9.3" rx="1.5" ry="1.8"/></g></svg><span>日</span></li></ul>
-<div class="crown"><p>残量が減っても、通知に出る期限までに充電すればもらえます。7 つそろうと王冠をかぶります。</p><img src="img/cast/crown.webp" width="378" height="378" alt="王冠をかぶったコンセねこ" loading="lazy"></div>
+<div class="crown"><p>残量が減っても、180 分以内に充電すればもらえます。7 つそろうと王冠をかぶります。</p><img src="cast/crown.webp" width="378" height="378" alt="王冠をかぶったコンセねこ" loading="lazy"></div>
 </div>
 <div>
 <h2>年末年始は季節の姿</h2>
-<ul class="seasons" role="list"><li><img src="img/cast/season-xmas.webp" width="378" height="378" alt="サンタの帽子をかぶったでんちくん" loading="lazy">クリスマス</li><li><img src="img/cast/season-yearend.webp" width="378" height="378" alt="こたつに入ったもちまる" loading="lazy">年末</li><li><img src="img/cast/season-newyear.webp" width="378" height="378" alt="鏡もちをのせたコンセねこ" loading="lazy">お正月</li></ul>
+<ul class="seasons" role="list"><li><img src="cast/season-xmas.webp" width="378" height="378" alt="サンタの帽子をかぶったでんちくん" loading="lazy">クリスマス</li><li><img src="cast/season-yearend.webp" width="378" height="378" alt="こたつに入ったもちまる" loading="lazy">年末</li><li><img src="cast/season-newyear.webp" width="378" height="378" alt="鏡もちをのせたコンセねこ" loading="lazy">お正月</li></ul>
 <p>期間中にアプリを開くと、季節の姿が図鑑に加わります。</p>
 </div>
 </div>
@@ -355,10 +355,10 @@ main .seasons { margin: 0.5rem 0 1rem; }
 <h2>料金と記録の扱い</h2>
 <div>
 <dl>
-<div><dt>料金</dt><dd>無料です。開発を支援する課金は任意で、機能は変わりません。</dd></div>
+<div><dt>料金</dt><dd>無料です。衣装だけが、1 着ずつの別売りです。開発を支援する課金は任意で、機能は変わりません。</dd></div>
 <div><dt>広告</dt><dd>「広告を見る」などのボタンを押したときだけ流れます。</dd></div>
 <div><dt>充電の記録</dt><dd>残量と充電の記録は、端末の中だけで扱い、外部に送信しません。</dd></div>
-<div><dt>表示と通知の遅れ</dt><dd>iOS の仕組み上、ウィジェットは 1 時間ほど、通知は数十分から数時間遅れることがあります。アプリを開くと、すぐに最新になります。</dd></div>
+<div><dt>表示と通知の遅れ</dt><dd>通知は、キャラクターのその日の気分で、遅れたり、届かなかったりします。ウィジェットは、iOS の仕組み上、1 時間ほど遅れることがあります。アプリを開くと、すぐに最新になります。</dd></div>
 </dl>
 <p class="sub">通知が届かないときの直し方と細かい決まりは、<a href="support.html">サポート</a>にあります。</p>
 </div>
@@ -367,7 +367,7 @@ main .seasons { margin: 0.5rem 0 1rem; }
 
 <section class="band last">
 <div class="wrap">
-<div class="line-up" aria-hidden="true"><img src="img/cast/state-high.webp" width="378" height="378" alt="" loading="lazy"><img src="img/cast/char-mochi.webp" width="378" height="378" alt="" loading="lazy"><img src="img/cast/char-neko.webp" width="378" height="378" alt="" loading="lazy"></div>
+<div class="line-up" aria-hidden="true"><img src="cast/state-high.webp" width="378" height="378" alt="" loading="lazy"><img src="cast/char-mochi.webp" width="378" height="378" alt="" loading="lazy"><img src="cast/char-neko.webp" width="378" height="378" alt="" loading="lazy"></div>
 <div><h2>ウィジェットを置いて始める</h2><a class="store-button" href="https://apps.apple.com/jp/app/id6824164964">App Store で無料ダウンロード</a></div>
 </div>
 </section>
