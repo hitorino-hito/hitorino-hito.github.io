@@ -136,6 +136,9 @@ function renderTrip() {
   }
   const { from: a, to: b, date } = state, t = now(), today = date === t.date;
   const r = T.roundTrip(date, a, b, t);
+  // 降りる停留所で予約が必要な便も、締め切りを過ぎたら、予約できる便として出さない
+  const open = (j) => !j.legs.some((l) => T.needsBooking(l) && T.tooLate(date, l.dep, T.bookingRule(l), t)), shutOut = r.outBooking.find((j) => !open(j));
+  r.outBooking = r.outBooking.filter(open); r.backBooking = r.backBooking.filter(open); r.lastBooking = r.backBooking.filter((j) => !r.last || j.leave > r.last.leave).at(-1) || null;
   // 予約の締め切りを過ぎたために使えなくなった、帰りの便
   const closed = date <= plus(t.date, 7) && T.options(date, b, a, true).filter((j) => j.booking && j.leave > Math.max(r.last ? r.last.leave : -1, r.lastBooking ? r.lastBooking.leave : -1)).at(-1);
   const A = esc(label(a)), B = esc(label(b)), h = [];
@@ -172,6 +175,7 @@ function renderTrip() {
     ${O2 ? `<p>行き：<b>${clock(O2.dep)}</b> 発、${clock(O2.reach)} 着<br>${bookingText(O2)}</p>` : ""}
     ${B2 ? `<p>帰り：<b>${clock(B2.dep)}</b> 発、${clock(B2.reach)} 着${r.last ? "（上の最後の便より後）" : ""}<br>${bookingText(B2)}</p>` : ""}</div>`);
   if (closed) h.push(`<div class="note"><h2>予約の締め切りを過ぎた帰りの便</h2><p><b>${clock(closed.dep)}</b> 発、${clock(closed.reach)} 着<br>${bookingText(closed)}</p></div>`);
+  if (shutOut && !r.out.length && !r.outBooking.length) h.push(`<div class="note"><h2>行きの便は、予約の締め切りを過ぎています</h2><p>${bookingText(shutOut)}</p></div>`);
   // 予約しないと帰れないときは、予約の案内を注意書きより先に出す
   h.splice(r.last ? cut : h.length, 0, alerts(r, go, date));
 
@@ -308,7 +312,7 @@ function about() {
   $("about-body").innerHTML = `
   <h3>計算のしかた</h3><p>乗り換えは2回まで、乗り換えには歩く時間のほかに5分以上の余裕を見ています（事業者が待ち合わせを指定している乗り継ぎを除く）。300メートルまでの距離は歩くものとしています。乗り継ぎの便が待ってくれるとは限りません。予約が必要な便は、最後の便に数えず、分けて示しています。</p>
   <h3>入っていないもの</h3><p>JR と土佐くろしお鉄道の列車、タクシー、停留所の無い区域型の予約バスは入っていません。${D.excluded.map((x) => `${esc(x[0])}の${esc(x[1])}（${esc(x[2])}）`).join("、")}も除いています。遅れや当日の運休は分かりません。</p>
-  <h3>公式の時刻表に合わせて直した所</h3>${D.fixes.map((x) => `<p>${jday(x.date)}の${esc(x.name)}：${esc(x.why)}。<a href="${link(x.url)}" target="_blank" rel="noopener">公式の時刻表</a></p>`).join("")}
+  <h3>公式の時刻表に合わせて直した所</h3>${D.fixes.map((x) => `<p>${x.date ? jday(x.date) + (x.since ? "から" : "") + "の" : ""}${esc(x.name)}：${esc(x.why)}。<a href="${link(x.url)}" target="_blank" rel="noopener">公式の時刻表</a></p>`).join("")}
   <h3>公式の時刻表と合わないまま、注意を出している所</h3>${D.cautions.map((c) => `<p>${esc(D.ops[c.op].name)}（${esc(c.when)}）：${esc(c.text)}<a href="${link(c.url)}" target="_blank" rel="noopener">公式の案内</a></p>`).join("")}
   <h3 id="checks">公式の時刻表との照合</h3><p>会社や市町村が案内している時刻表と、このアプリの時刻を比べた結果です。照合した日より後の変更は、反映されていないことがあります。</p>
   ${[2, 1, 0].map((k) => { const g = D.ops.filter((o) => o.check[0] === k); return `<p><span class="check c${k}">${CHECK[k]}</span>（${g.length}件）</p><ul class="checks">${g.map((o) => `<li>${esc(o.name)}（${esc(o.feed)}）${k ? `<br>照合した日 ${jday(o.check[1])}　比べた範囲：${esc(o.check[2])}` : ""}</li>`).join("")}</ul>`; }).join("")}

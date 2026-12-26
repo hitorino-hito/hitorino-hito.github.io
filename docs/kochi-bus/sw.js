@@ -1,5 +1,5 @@
 // 電波の無い所でも、前に開いたときの時刻表で調べられるようにする。つながるときは必ず新しいものを取りに行く。
-const NAME = "kaeri-v3";
+const NAME = "kaeri-v3b";
 const FILES = ["./", "app.js", "engine.js", "style.css", "data/kochi.json", "vendor/leaflet.js", "vendor/leaflet.css", "icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("kaeri-") && x !== NAME).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
