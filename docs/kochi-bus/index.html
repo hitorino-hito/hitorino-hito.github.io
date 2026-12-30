@@ -2,86 +2,23 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>高知県 路線バス最終便案内</title>
-<meta name="description" content="高知県の路線バスで出かける前に、帰りの最終便の時刻と、行き先での滞在可能時間を確認できます。バス・路面電車・渡船の公開データを使用し、個人が作成しています。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hitorino-hito.github.io/kochi-bus/">
-<meta property="og:title" content="高知県 路線バス最終便案内">
-<meta property="og:description" content="お出かけの前に、帰りの最終便の時刻と、行き先での滞在可能時間を確認できます。個人が公開データで作成しています。">
-<meta property="og:image" content="https://hitorino-hito.github.io/kochi-bus/og.png?v=4">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="高知県 路線バス最終便案内。帰りの最終便の時刻と、行き先での滞在可能時間を確認できます">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png?v=4">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>公開終了のお知らせ｜高知県 路線バス最終便案内</title>
+<style>
+body{margin:0;padding:48px 20px;background:#fff;color:#1a1a1a;font:16px/1.8 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:36em;margin:0 auto}
+h1{font-size:1.4rem;line-height:1.5}
+</style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <div class="brand"><h1>高知県 路線バス最終便案内</h1><p>個人が公開データで作成</p></div>
-  <nav aria-label="画面の切り替え">
-    <button type="button" data-view="trip" aria-current="page" disabled>帰りの便を調べる</button>
-    <button type="button" data-view="map" disabled>日帰りできる行き先を探す</button>
-  </nav>
-</div></header>
-
 <main>
-  <form id="form" autocomplete="off">
-    <h2 id="modes-head">利用する場面</h2>
-    <div id="modes" class="days" role="group" aria-label="利用する場面">
-      <button type="button" class="btn" data-mode="go" aria-pressed="false" disabled>これから出かける</button>
-      <button type="button" class="btn" data-mode="back" aria-pressed="false" disabled>外出先から帰る</button>
-    </div>
-    <div class="tools" hidden>
-      <b>日付</b>
-      <div class="days" role="group" aria-label="利用する日付">
-        <button type="button" id="today" class="btn" aria-pressed="true" disabled>本日</button>
-        <button type="button" id="tomorrow" class="btn" aria-pressed="false" disabled>明日</button>
-        <span id="day" class="btn day"><span id="date-text" aria-hidden="true">日付指定</span><input type="date" id="date" aria-label="日付を指定" disabled></span>
-      </div>
-    </div>
-    <div id="from-box" hidden><div class="field">
-      <div class="lab"><label for="from">出発地</label><button type="button" class="link here" data-here="from" aria-label="現在地の近くの停留所から選択" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 0v3M7 11v3M0 7h3M11 7h3" stroke="currentColor" stroke-width="2"/></svg><u>現在地</u></button></div>
-      <input id="from" type="text" role="combobox" aria-expanded="false" aria-controls="from-list" aria-autocomplete="list" placeholder="例：中村駅" disabled>
-    </div></div>
-    <div id="to-box" hidden><div class="field">
-      <div class="lab"><label for="to">行き先</label><button type="button" class="link here" data-here="to" aria-label="現在地の近くの停留所から選択" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 0v3M7 11v3M0 7h3M11 7h3" stroke="currentColor" stroke-width="2"/></svg><u>現在地</u></button></div>
-      <input id="to" type="text" role="combobox" aria-expanded="false" aria-controls="to-list" aria-autocomplete="list" placeholder="例：足摺岬" disabled>
-    </div></div>
-    <ul id="from-list" class="list" role="listbox" aria-label="出発地の候補" hidden></ul>
-    <ul id="to-list" class="list" role="listbox" aria-label="行き先の候補" hidden></ul>
-    <p id="msg" class="msg" role="status"></p>
-    <div id="map-tools" hidden>
-      <label>希望する滞在時間<select id="stay" disabled></select></label>
-      <label>停留所の種類<select id="kind" disabled></select></label>
-    </div>
-  </form>
-
-  <div id="trip"><p class="loading" role="status">時刻表のデータを読み込んでいます。</p></div>
-  <section id="map-view" aria-label="日帰りできる行き先" hidden>
-    <div id="map-msg" role="status"></div>
-    <div id="map-box"><div id="map"></div><p id="legend"></p></div>
-    <div id="map-result">
-      <p id="map-hint"></p>
-      <label id="sort-box">並び順<select id="sort" disabled></select></label>
-      <div id="list-head"><span>停留所</span><span>滞在<wbr>可能時間</span><span>帰りの<wbr>最終便</span></div>
-      <ol id="map-list"></ol>
-      <button type="button" id="map-more" class="btn" hidden></button>
-    </div>
-  </section>
-
-  <section class="about">
-    <details id="about"><summary>データの出典と、ご利用上の注意</summary><div id="about-body"></div></details>
-    <p>このアプリについてのお問い合わせ：ひとり工房 <a href="mailto:hitori.koobo@gmail.com">hitori.koobo@gmail.com</a></p>
-    <p>バス事業者、市町村、高知県が作成したものではありません。</p>
-  </section>
+<h1>「高知県 路線バス最終便案内」は公開を終了しました</h1>
+<p>2026年12月30日に、時刻の案内を終了しました。これまでご利用いただき、ありがとうございました。</p>
+<p>バス・路面電車・渡船の時刻と運休は、各運行会社または市町村の案内でご確認ください。以前に保存・印刷した時刻は、現在の時刻と異なる場合があります。</p>
 </main>
-<noscript>このアプリのご利用には、JavaScript を有効にする必要があります。</noscript>
-<script src="vendor/leaflet.js" defer></script>
-<script type="module" src="app.js?v=4"></script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistration("./").then((r) => r && r.update()).catch(() => {});
+</script>
 </body>
 </html>
